@@ -467,6 +467,7 @@
    复用产品色带的设计 token：浅蓝 .category-row / 深蓝 .is-deep
    ========================================================================== */
 .category-list {
+  /* 色带横向通栏铺满；内部图文由 .category-row 的 padding 收在中间约 3/4 宽度 */
   padding-inline: 32px;
 }
 @media (min-width: 1024px) {
@@ -497,8 +498,8 @@
   .category-row {
     grid-template-columns: 1fr 1fr;
     gap: 36px;
-    min-height: 460px;
-    padding: 32px max(36px, calc((100% - 1052px) / 2));
+    min-height: 300px;
+    padding: 20px max(36px, calc((100% - 1052px) / 2));
   }
   .category-row + .category-row {
     margin-top: 16px;
@@ -507,16 +508,20 @@
   .category-row.is-flip > .category-row-media {
     order: 2;
   }
+  /* 双图卡片左右并排时放宽图片区，避免单张图过小 */
+  .category-row.is-duo > .category-row-media {
+    max-width: 440px;
+  }
 }
 .category-row-media {
   width: 100%;
-  max-width: 300px;
+  max-width: 200px;
   margin-inline: auto;
   min-width: 0;
 }
 @media (min-width: 1024px) {
   .category-row-media {
-    max-width: 400px;
+    max-width: 260px;
   }
 }
 .category-shot {
@@ -525,10 +530,16 @@
   height: auto;
   border-radius: var(--radius-card);
 }
-/* 药食同源两张横图上下叠放 */
+/* 双图卡片：桌面左右并排（避免上下叠放把色带撑高）；移动端仍上下叠放，保证小屏可读 */
 .category-shot-stack {
   display: grid;
   gap: 10px;
+}
+@media (min-width: 1024px) {
+  .category-shot-stack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
 }
 .category-row-body {
   max-width: 520px;
@@ -541,8 +552,9 @@
   letter-spacing: .22em;
   color: var(--color-brand);
 }
+/* 纵向压缩版：字号保持不变，只收紧标题/英文/表格的间距与行距 */
 .category-title {
-  margin-top: 14px;
+  margin-top: 8px;
   color: var(--color-ink);
   font-size: clamp(30px, 3.4vw, 46px);
   font-weight: 700;
@@ -550,14 +562,14 @@
   letter-spacing: -.02em;
 }
 .category-en {
-  margin-top: 12px;
+  margin-top: 6px;
   color: var(--color-ink-soft);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: .14em;
 }
 .category-desc {
-  margin-top: 26px;
+  margin-top: 18px;
   color: var(--color-ink-soft);
   font-size: 14px;
   line-height: 1.8;
@@ -565,7 +577,7 @@
 /* 产品线信息表：四行（产品线 / 剂型 / 核心工艺 / 代表产品），深浅底由 --category-line 自动适配 */
 .category-spec {
   width: 100%;
-  margin-top: 26px;
+  margin-top: 14px;
   border-collapse: collapse;
   border-top: 1px solid var(--category-line, rgba(26, 26, 26, .14));
 }
@@ -574,11 +586,11 @@
 }
 .category-spec th,
 .category-spec td {
-  padding: 11px 0;
+  padding: 6px 0;
   text-align: left;
   vertical-align: top;
   font-size: 14px;
-  line-height: 1.7;
+  line-height: 1.5;
 }
 .category-spec th {
   width: 92px;

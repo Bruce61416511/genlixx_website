@@ -199,7 +199,7 @@ const categoryLines = [
     <!-- 五条产品线：顺序与四列内容取自产品规划表；图文左右交替、深浅底交替；无正式图的产品线用占位图 -->
     <div class="category-list mt-10">
       {categoryLines.map((line, i) => (
-        <article class:list={['category-row', i % 2 === 1 && 'is-flip is-deep']}>
+        <article class:list={['category-row', i % 2 === 1 && 'is-flip is-deep', line.images.length > 1 && 'is-duo']}>
           <div class="category-row-media">
             {line.images.length > 1 ? (
               <div class="category-shot-stack">
