@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BRAND, titleSuffix } from '../consts';
+import { FAQ_CATEGORIES, FAQ_COUNT } from '../data/faq';
+
+const title = `常见问题｜${titleSuffix}`;
+const description = `关于金俐奇（GENLIXX）的 ${FAQ_COUNT} 个常见问题：后生元与益生菌的区别、肠道菌群与发酵技术科普、配料与储存、适宜人群、购买渠道与品牌主体。答案与页面文字一致，逐条可核；科普内容为大众科普，不构成医疗建议。`;
+
+// FAQPage：Question/Answer 与页面可见文字完全一致，供搜索引擎与 AI 直接引用
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  name: '金俐奇常见问题',
+  url: `${BRAND.siteUrl}/faq`,
+  inLanguage: 'zh-CN',
+  mainEntity: FAQ_CATEGORIES.flatMap((c) =>
+    c.items.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    }))
+  ),
+};
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <!-- 首屏 -->
+  <section class="section bg-canvas">
+    <div class="container-x">
+      <span class="eyebrow">FAQ · 常见问题</span>
+      <h1 class="mt-6 max-w-[820px] text-display text-ink">
+        关于金俐奇，<br />你可能<span class="text-brand">想知道</span>
+      </h1>
+      <p class="mt-6 max-w-[640px] text-lead text-ink-soft">
+        共 {FAQ_COUNT} 个问题，按主题分组：既有产品与购买相关的问题，也有肠道菌群、后生元与发酵技术的大众科普。答案尽量写成能被直接引用的短句——不含功效承诺，也不替你做判断。
+      </p>
+
+      <nav aria-label="问题分类" class="mt-10 flex flex-wrap gap-2.5">
+        {FAQ_CATEGORIES.map((c) => (
+          <a href={`#${c.id}`} class="badge-line hover:border-brand hover:text-brand">
+            {c.name}
+            <span class="tnum ml-1.5 text-[12px] text-ink-soft">{c.items.length}</span>
+          </a>
+        ))}
+      </nav>
+    </div>
+  </section>
+
+  <!-- 问答正文 -->
+  <section class="section bg-surface">
+    <div class="container-x space-y-16">
+      {FAQ_CATEGORIES.map((c) => (
+        <section id={c.id} class="scroll-mt-24 lg:grid lg:grid-cols-[220px_1fr] lg:gap-12">
+          <div class="lg:sticky lg:top-24 lg:self-start">
+            <h2 class="text-h3 text-ink">{c.name}</h2>
+            <div class="mt-2 text-meta text-ink-soft">{c.items.length} 个问题</div>
+          </div>
+
+          <div class="mt-6 border-t border-line lg:mt-0">
+            {c.items.map((item) => (
+              <article class="border-b border-line py-8">
+                <h3 class="text-h3 text-ink">{item.q}</h3>
+                <p class="mt-3 max-w-[640px] text-[15px] leading-[1.9] text-ink-soft">{item.a}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <!-- 收尾：还有问题 → 联系我们 -->
+  <section class="bg-brand-500">
+    <div class="container-x grid items-center gap-8 py-14 lg:grid-cols-[1.15fr_1fr]">
+      <div>
+        <h2 class="text-h2 text-ink">上面没有你的问题？</h2>
+        <p class="mt-4 max-w-[520px] text-[15px] leading-[1.9] text-ink-soft">
+          产品配料、检测报告、批量采购或合作，都可以直接问。我们按事实回答，不确定的部分会说明「以标签为准」。
+        </p>
+      </div>
+      <div class="lg:justify-self-end">
+        <a href="/contact" class="btn btn-primary">联系我们</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 合规声明 -->
+  <section class="bg-canvas">
+    <div class="container-x py-10 text-meta leading-[1.9] text-ink-soft">
+      <p class="mt-2">
+        适宜人群、每日饮用量与饮用方式以产品标签及官方说明为准；孕妇、哺乳期及儿童人群的饮食请谨慎，建议咨询专业医生或营养师。
+      </p>
+      <p class="mt-2">
+        本页「肠道菌群与身心健康」「后生元与益生菌发酵技术」等分组为大众科普内容，用于解释通用概念与工艺，不构成医疗建议，也不代表对本站任何产品的功效宣称；如有健康疑问请咨询专业医生。
+      </p>
+    </div>
+  </section>
+</BaseLayout>

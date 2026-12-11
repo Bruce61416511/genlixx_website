@@ -1,0 +1,42 @@
+# 金俐奇 GENLIXX 官网 · Astro 5 静态站
+# 仓库根目录 = 本文件所在目录（site/）
+# 不要在上级「官网」或 01_GEO 目录 git init —— 那里有产品手册、检测报告、价格表与知识库
+
+# ---------- 依赖 ----------
+node_modules/
+
+# ---------- 构建产物与缓存 ----------
+dist/
+.astro/
+.output/
+.cache/
+
+# ---------- 环境变量与密钥 ----------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ---------- 日志 ----------
+*.log
+npm-debug.log*
+yarn-*.log*
+pnpm-debug.log*
+
+# ---------- 编辑器 / 操作系统 ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.swo
+*~
+
+# ---------- 临时与备份 ----------
+*.bak
+*.tmp
+*.orig
+*.rej

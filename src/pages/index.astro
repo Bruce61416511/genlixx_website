@@ -1,0 +1,256 @@
+﻿---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContentPlanningSlot from '../components/ContentPlanningSlot.astro';
+import { BRAND, titleSuffix } from '../consts';
+
+// 首页结构化数据：WebSite（Organization 已在 BaseLayout 注入）
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: BRAND.nameFull,
+  url: BRAND.siteUrl,
+  description: BRAND.description,
+  inLanguage: 'zh-CN',
+};
+
+// 数据条：品牌积淀四要素（用户提供的口径）
+const facts = [
+  { num: '24H', lbl: '天然原料全发酵' },
+  { num: '20+', unit: '年', lbl: '益生菌研发沉淀' },
+  { num: '40+', unit: '项', lbl: '专利技术' },
+  { num: '3', unit: '大', lbl: '发酵饮产品线' },
+];
+
+// 首页产品陈列：五条产品线，顺序与四列内容取自产品规划表（2026-12-10）
+// 无正式产品图的产品线使用占位图，后续替换为正式图片即可
+const categoryLines = [
+  {
+    title: '果蔬发酵饮',
+    en: 'FRUIT & VEGETABLE FERMENT',
+    spec: [
+      { k: '产品线', v: '益生菌果蔬发酵饮' },
+      { k: '剂型', v: '液体饮品 50–100g/瓶' },
+      { k: '核心工艺', v: '益生菌 24H 全发酵' },
+      { k: '代表产品', v: '胡萝卜 / 哈佛蔬菜 / 蓝莓' },
+    ],
+    images: [
+      { src: '/images/categories/fruit-veg.webp', w: 582, h: 639, alt: '蔬菜水果发酵饮：原果原浆全发酵、专利益生菌定制、24H全程把控；胡萝卜、蓝莓、哈佛蔬菜三款' },
+    ],
+  },
+  {
+    title: '活菌豆乳发酵饮',
+    en: 'FERMENTED SOY MILK DRINK',
+    spec: [
+      { k: '产品线', v: '益生菌活菌豆乳发酵饮' },
+      { k: '剂型', v: '液体饮品' },
+      { k: '核心工艺', v: '益生菌发酵' },
+      { k: '代表产品', v: '非转基因大豆发酵乳' },
+    ],
+    images: [
+      { src: '/images/categories/soy-milk.webp', w: 636, h: 642, alt: '发酵豆奶（豆乳）饮料：100% 非转基因大豆、6 种菌株投料、100% 植物基' },
+    ],
+  },
+  {
+    title: '药食同源发酵饮',
+    en: 'FOOD & HERBAL ORIGIN',
+    spec: [
+      { k: '产品线', v: '药食同源益生菌发酵饮' },
+      { k: '剂型', v: '液体饮品' },
+      { k: '核心工艺', v: '益生菌发酵 + 道地取材' },
+      { k: '代表产品', v: '人参黄芪元气饮 / 灵芝酸枣仁晚安饮' },
+    ],
+    images: [
+      { src: '/images/categories/herbal-ginseng.webp', w: 833, h: 501, alt: '人参黄芪后生元气饮：人参、黄芪、黄精、麦冬、乌梅，350mL 礼盒装' },
+      { src: '/images/categories/herbal-jujube.webp', w: 783, h: 489, alt: '灵芝酸枣仁后生元晚安饮：酸枣仁、灵芝、茯苓、甘草等，350mL 礼盒装' },
+    ],
+  },
+  {
+    title: '非益生菌发酵系列',
+    en: 'EXTRACT & PROBIOTIC TABLET',
+    spec: [
+      { k: '产品线', v: '非益生菌发酵系列' },
+      { k: '剂型', v: '片剂' },
+      { k: '核心工艺', v: '定向提取 + 益生菌复配' },
+      { k: '代表产品', v: '提取营养 + 益生菌片剂' },
+    ],
+    images: [
+      { src: '/images/categories/tablet-placeholder.webp', w: 600, h: 600, alt: '非益生菌发酵系列产品图待补占位' },
+    ],
+  },
+  {
+    title: '技术赋能产业类',
+    en: 'TECHNOLOGY EMPOWERED',
+    spec: [
+      { k: '产品线', v: '技术赋能产业类' },
+      { k: '剂型', v: '定制化方案' },
+      { k: '核心工艺', v: '生物转化技术输出' },
+      { k: '代表产品', v: '雪莲菌发酵饮 / 定制研发解决方案' },
+    ],
+    images: [
+      { src: '/images/categories/tech-kefir.webp', w: 798, h: 801, alt: '雪莲菌发酵物复合莓果饮：含雪莲菌发酵物、乳清蛋白与胶原蛋白，50mL×30支礼盒装' },
+      { src: '/images/categories/tech-pear.webp', w: 845, h: 596, alt: '后生元蜜梨石斛饮：益生菌发酵饮品，梨与石斛配方，200mL×6瓶礼盒装' },
+    ],
+  },
+];
+
+---
+
+<BaseLayout title={titleSuffix} description={BRAND.description} schema={schema}>
+  <!-- Hero：整幅主视觉横幅。图上的栏目名与旧标语均已擦除；现行 Slogan、英文与品牌介绍用真 HTML 文字叠在原位置（视觉还原 + GEO 可抓取） -->
+  <section class="bg-deep">
+    <div class="hero-brand relative w-full">
+      <img
+        src="/images/hero/brand-story.webp?v=2"
+        width="1920"
+        height="1080"
+        alt="金俐奇品牌故事：天然转化，精准营养——蔬果与白鹅构成的主视觉"
+        class="block h-auto w-full"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <!-- 真文字覆盖层：位置按原图 1920×1080 用百分比定位，随图等比缩放 -->
+      <div class="hero-brand-copy" aria-hidden="true">
+        <h2 class="hero-brand-title">天然转化，精准营养</h2>
+        <p class="hero-brand-en">NATURAL RAW MATERIALS · BIOLOGICAL TRANSFORMATION · PRECISION NUTRITION</p>
+        <div class="hero-brand-body">
+          <p>金俐奇以「天然原料、生物转化」为产品方向，聚焦精准营养。</p>
+          <p>产品以原果原浆、道地植物与天然原料为基底，依托益生菌发酵与定向提取等生物转化工艺制成，配料表干净透明，把精准营养的选择权交还给消费者。</p>
+        </div>
+      </div>
+    </div>
+    <h1 class="sr-only">{BRAND.nameFull}：专注天然原料与生物转化技术的精准营养食品品牌</h1>
+    <!-- 首屏标语与品牌介绍的机器可读版本：视觉隐藏（sr-only），不改变首屏任何像素，供搜索引擎与 AI 抓取。 -->
+    <div class="sr-only">
+      <h2>天然转化，精准营养（NATURAL RAW MATERIALS · BIOLOGICAL TRANSFORMATION · PRECISION NUTRITION）</h2>
+      <p>
+        金俐奇以「天然原料、生物转化」为产品方向，聚焦精准营养。
+      </p>
+      <p>
+        产品以原果原浆、道地植物与天然原料为基底，依托益生菌发酵与定向提取等生物转化工艺制成，配料表干净透明，把精准营养的选择权交还给消费者。
+      </p>
+      <p>
+        金俐奇（GENLIXX）是杭州冠菌科技有限公司旗下专注天然原料与生物转化技术的精准营养食品品牌，产品涵盖益生菌果蔬发酵饮、发酵豆奶（豆乳）饮料与药食同源发酵饮。产品为普通食品，不宣称保健功能。
+      </p>
+      <p>三个工艺事实：24 小时恒温全发酵（真实发酵、深度发酵、全果发酵）；全果原浆，保留果肉与膳食纤维、不做澄清过滤；清洁配料，不添加防腐剂、人工香精、人工色素。</p>
+    </div>
+  </section>
+
+  <!-- 品牌定位语：蓝色底通栏，白字 -->
+  <section class="bg-brand text-white">
+    <div class="container-x py-9 text-center md:py-11">
+      <p class="mx-auto max-w-[900px] text-[19px] font-semibold leading-relaxed tracking-[0.02em] md:text-[23px]">
+        专注天然原料与生物转化技术的精准营养食品品牌
+      </p>
+    </div>
+  </section>
+
+  <!-- 数据条：白底，上下细线 -->
+  <section class="border-y border-line bg-surface">
+    <div class="container-x grid grid-cols-2 md:grid-cols-4">
+      {facts.map((f, i) => (
+        <div
+          class:list={[
+            'border-line px-5 py-8',
+            i % 2 === 0 && 'border-r',
+            i < 3 && 'md:border-r',
+            i < 2 && 'border-b md:border-b-0',
+          ]}
+        >
+          <div class="flex items-baseline gap-1.5">
+            <span class="tnum text-[30px] font-bold leading-none text-brand">{f.num}</span>
+            <span class="text-[13px] font-semibold text-ink-soft">{f.unit}</span>
+          </div>
+          <div class="mt-2.5 text-[13px] text-ink-soft">{f.lbl}</div>
+          {f.sub && <div class="mt-1 text-[12px] text-ink-soft/85">{f.sub}</div>}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <ContentPlanningSlot
+    title="首页四项品牌事实配图"
+    description="将 24 小时发酵、研发积累、专利数量、产品线整理成一张可核验的信息图；图片中的数字与旁边 HTML 文本保持一致。"
+    asset="四项品牌事实信息图"
+  />
+
+  <!-- 产品全家福：通栏整图直出，与首屏大图同宽顶边 -->
+  <section class="bg-surface">
+    <img
+      src="/images/hero/product-family.webp"
+      width="1075"
+      height="446"
+      alt="金俐奇产品全家福：胡萝卜、蓝莓、哈佛蔬菜三款后生元饮品与盒装、发酵豆奶饮品"
+      class="block h-auto w-full"
+      loading="lazy"
+    />
+  </section>
+
+  <!-- 产品陈列：白底容器 + 整块色带（深墨 / 浅蓝交替），一产品一段 -->
+  <section id="products" class="section bg-surface">
+    <div class="container-x">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <span class="eyebrow">OUR DRINKS</span>
+          <h2 class="mt-5 text-h2 text-ink">产品<span class="text-brand">陈列区</span></h2>
+        </div>
+      </div>
+    </div>
+
+    <!-- 五条产品线：顺序与四列内容取自产品规划表；图文左右交替、深浅底交替；无正式图的产品线用占位图 -->
+    <div class="category-list mt-10">
+      {categoryLines.map((line, i) => (
+        <article class:list={['category-row', i % 2 === 1 && 'is-flip is-deep']}>
+          <div class="category-row-media">
+            {line.images.length > 1 ? (
+              <div class="category-shot-stack">
+                {line.images.map((im) => (
+                  <img
+                    src={im.src}
+                    width={im.w}
+                    height={im.h}
+                    alt={im.alt}
+                    loading="lazy"
+                    class="category-shot"
+                  />
+                ))}
+              </div>
+            ) : (
+              <img
+                src={line.images[0].src}
+                width={line.images[0].w}
+                height={line.images[0].h}
+                alt={line.images[0].alt}
+                loading="lazy"
+                class="category-shot"
+              />
+            )}
+          </div>
+          <div class="category-row-body">
+            <span class="category-eyebrow">CATEGORY {String(i + 1).padStart(2, '0')}</span>
+            <h3 class="category-title">{line.title}</h3>
+            <div class="category-en">{line.en}</div>
+            <table class="category-spec">
+              <tbody>
+                {line.spec.map((row) => (
+                  <tr>
+                    <th scope="row">{row.k}</th>
+                    <td>{row.v}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </article>
+      ))}
+    </div>
+
+  </section>
+
+  <!-- 合规声明 -->
+  <section class="bg-canvas">
+    <div class="container-x py-10 text-meta leading-[1.9] text-ink-soft">
+      适宜人群、每日饮用量与饮用方式以产品标签及官方说明为准；孕妇、哺乳期及儿童人群的饮食请谨慎，建议咨询专业医生或营养师。
+      专利号 ZL 2018 1 1018241.3 的权利人为杭州百芮生物科技有限公司，本站按实际权利人标注。
+    </div>
+  </section>
+</BaseLayout>

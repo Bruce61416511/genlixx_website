@@ -1,0 +1,189 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BRAND, titleSuffix } from '../consts';
+import { PRODUCTS } from '../data/products';
+
+const title = `检测报告｜${titleSuffix}`;
+const description =
+  '金俐奇（GENLIXX）第三方检测报告全文公开：SGS、华测、钛和中谱、优科检测出具，按产品分组列出报告编号、检测机构、样品规格与关键指标，提供完整 PDF 下载。';
+
+// 报告按产品分组；在售三款数据与产品详情页同源（src/data/products.ts）
+// 另列「独立产品」一组：雪莲菌为独立产品页，不在 PRODUCTS 数据里
+type ReportGroup = {
+  slug: string;
+  name: string;
+  href?: string;
+  reports: {
+    id: string;
+    org: string;
+    date: string;
+    sample: string;
+    highlights: string[];
+    pdf: string;
+    note?: string;
+  }[];
+};
+
+const groups: ReportGroup[] = [
+  ...PRODUCTS.map((p) => ({
+    slug: p.slug,
+    name: p.name,
+    href: `/products/${p.slug}`,
+    reports: p.reports,
+  })),
+  {
+    slug: 'kefir-berry',
+    name: '雪莲菌发酵物复合莓果饮',
+    href: '/products/kefir-berry',
+    reports: [
+      {
+        id: 'WT2026060565',
+        org: '浙江优科检测技术有限公司',
+        date: '2026-07-02',
+        sample: '雪莲菌发酵物复合莓果饮 · 25mL/支 × 30 支',
+        highlights: ['能量 228 kJ/100g', '蛋白质 1.66 g/100g', '钠 13.5 mg/100g'],
+        pdf: '/reports/WT2026060565.pdf',
+        note: '报告结论为「仅提供实测数据，不作判定」；部分项目未通过 CNAS 认可。',
+      },
+    ],
+  },
+];
+const total = groups.reduce((n, g) => n + g.reports.length, 0);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: '金俐奇检测报告',
+  url: `${BRAND.siteUrl}/reports`,
+  description,
+  inLanguage: 'zh-CN',
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: total,
+    itemListElement: groups
+      .flatMap((g) => g.reports.map((r) => ({ name: `${g.name} · ${r.id}`, url: `${BRAND.siteUrl}${r.pdf}` })))
+      .map((item, i) => ({ '@type': 'ListItem', position: i + 1, ...item })),
+  },
+};
+
+const notices = [
+  '检测结果仅对送检批次样品负责。',
+  '报告全文由检测机构出具，未经机构书面同意不得部分复制；本页提供完整 PDF 供查阅。',
+  '其中部分报告结论为「仅提供检测结果，不作结论」，我们据此只陈列数值，不作合格判定。',
+];
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <!-- 首屏 -->
+  <section class="section bg-canvas">
+    <div class="container-x">
+      <span class="eyebrow">TEST REPORTS · 检测报告</span>
+      <h1 class="mt-6 max-w-[880px] text-display text-ink">
+        检测报告，<br class="hidden md:block" /><span class="text-brand">全文公开</span>
+      </h1>
+      <p class="mt-6 max-w-[640px] text-lead text-ink-soft">
+        我们把第三方检测报告完整公开在这里。每一份都可以按报告编号，到检测机构官网验证真伪。我们只陈述实测数值，不对检测结果作额外评价——数据是什么，就写什么。
+      </p>
+      <div class="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-meta text-ink-soft">
+        <span>共 {total} 份完整 PDF</span>
+        <span>SGS · 华测 · 钛和中谱 · 优科检测</span>
+        <span>按编号可在机构官网验真</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 按产品分组的报告卡片 -->
+  <section class="section bg-surface">
+    <div class="container-x space-y-16">
+      {groups.map((g) => (
+        <section id={g.slug}>
+          <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+            <h2 class="text-h2 text-ink">{g.name}</h2>
+            {g.href && (
+              <a
+                href={g.href}
+                class="text-[14px] font-semibold text-brand hover:text-brand-deep"
+                >查看产品页 →</a
+              >
+            )}
+          </div>
+
+          <div class="mt-8 grid gap-6 md:grid-cols-2">
+            {g.reports.map((r) => (
+              <article class="card card-hover">
+                <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+                  <h3 class="tnum text-[16px] font-bold text-ink">{r.id}</h3>
+                  <span class="badge-soft">签发 {r.date}</span>
+                </div>
+                <div class="mt-3 text-[13px] text-ink-soft">{r.org}</div>
+                <div class="mt-1 text-[13px] text-ink-soft">样品：{r.sample}</div>
+
+                <ul class="mt-5 space-y-1.5">
+                  {r.highlights.map((h) => (
+                    <li class="flex gap-2.5 text-[14px] text-ink">
+                      <span class="mt-[9px] block h-[5px] w-[5px] flex-none bg-brand"></span>
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {r.note && <p class="mt-3 text-meta text-ink-soft">{r.note}</p>}
+
+                <a
+                  href={r.pdf}
+                  target="_blank"
+                  rel="noopener"
+                  class="mt-5 inline-block text-[14px] font-semibold text-brand hover:text-brand-deep"
+                >
+                  下载完整报告（PDF）→
+                </a>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <!-- 页面声明 -->
+  <section class="bg-brand-500">
+    <div class="container-x py-14">
+      <h2 class="text-h2 text-ink">阅读前请先看这三条</h2>
+      <ol class="mt-8 max-w-[760px] space-y-4">
+        {notices.map((n, i) => (
+          <li class="flex gap-4 text-[14px] leading-[1.9] text-ink">
+            <span class="tnum flex-none text-[14px] font-bold text-brand">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <span>{n}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 核验与说明：不留「待补」占位，避免向爬虫声明此处无内容；不出现任何认证名称 -->
+  <section class="section border-y border-line bg-surface">
+    <div class="container-x">
+      <div class="max-w-[760px]">
+        <span class="eyebrow">VERIFICATION · 核验与说明</span>
+        <h2 class="mt-5 text-h2 text-ink">报告可核验，<span class="text-brand">信息如实标注</span></h2>
+        <p class="mt-4 text-lead text-ink-soft">
+          本页每份报告都标注了出具机构、报告编号与签发日期，可按编号到检测机构官网验真，并提供完整 PDF 下载。各产品的营养成分与关键实测值见「产品中心」对应产品页；品牌主体、研发与生产分工见「品牌与工厂」的透明链路说明。
+        </p>
+        <p class="mt-4 text-lead text-ink-soft">
+          如需索取报告原件或核对具体批次信息，可通过<a href="/contact" class="font-semibold text-brand hover:text-brand-deep">联系我们</a>。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 合规声明 -->
+  <section class="bg-canvas">
+    <div class="container-x py-10 text-meta leading-[1.9] text-ink-soft">
+      <p class="mt-2">
+        各产品营养成分与关键实测值的完整上下文，见「产品中心」对应产品页；工艺专利（ZL 2018 1 1018241.3）的权利人为杭州百芮生物科技有限公司。
+      </p>
+    </div>
+  </section>
+</BaseLayout>

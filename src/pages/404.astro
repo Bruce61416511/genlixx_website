@@ -1,0 +1,59 @@
+---
+/**
+ * 404：访问不存在的地址时由服务器返回本页（静态输出 dist/404.html）。
+ * - noindex：无检索价值，避免被当成真实页面收进索引
+ * - 只给真实可用的出口（/、/products、/faq、/reports）；
+ *   /about 与 /learn 未上线，不列，否则点进去又是一个 404。
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BRAND } from '../consts';
+---
+
+<BaseLayout
+  title={`页面未找到｜${BRAND.name} GENLIXX`}
+  description="你访问的金俐奇（GENLIXX）官网地址不存在或已移动。可返回首页，或直接查看产品、常见问题与检测报告。"
+  noindex
+>
+  <section class="section bg-canvas">
+    <div class="container-x">
+      <div class="mx-auto max-w-[720px] text-center">
+        <span class="eyebrow">404 · 页面未找到</span>
+        <h1 class="mt-6 text-h2 text-ink md:text-display">
+          这个地址，<span class="text-brand">还没酿出来</span>
+        </h1>
+        <p class="mt-5 text-lead text-ink-soft">
+          你打开的地址不存在，或者内容已经移到别处。别担心，从下面的入口就能继续逛。
+        </p>
+        <div class="mt-9 flex flex-wrap justify-center gap-3">
+          <a href="/" class="btn btn-primary">回到首页</a>
+          <a href="/products" class="btn btn-outline">看产品</a>
+          <a href="/faq" class="btn btn-outline">常见问题</a>
+          <a href="/reports" class="btn btn-outline">检测报告</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-brand-500">
+    <div class="container-x">
+      <div class="mx-auto max-w-[720px]">
+        <h2 class="text-h2 text-ink">也可能只是这几种情况</h2>
+        <div class="mt-7 grid gap-5 sm:grid-cols-2">
+          <article class="card">
+            <h3 class="text-h3 text-ink">地址输入有误</h3>
+            <p class="mt-3 text-[14px] leading-[1.8] text-ink-soft">
+              链接是从聊天或文档里复制来的话，可能少了一截或多带了空格。回首页用顶部导航找会更快。
+            </p>
+          </article>
+          <article class="card">
+            <h3 class="text-h3 text-ink">栏目还在陆续上线</h3>
+            <p class="mt-3 text-[14px] leading-[1.8] text-ink-soft">
+              本站内容分批开放，部分栏目尚未建好。首页已经可以完整浏览，产品、常见问题与检测报告页均已上线，可以直达。
+            </p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

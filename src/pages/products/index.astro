@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRAND, titleSuffix } from '../../consts';
+
+const title = `产品中心｜${titleSuffix}`;
+const description =
+  '金俐奇（GENLIXX）产品覆盖果蔬发酵、药食同源、发酵豆奶与技术赋能四大类共八款发酵饮品；果蔬系列公开第三方检测报告与实测数据，其余产品如实标注资料整理进度。';
+
+// 八款产品卡片（4×2），详情链接指向各产品页。
+const cards = [
+  { name: '胡萝卜后生元饮品', en: 'CARROT POSTBIOTIC DRINK', series: '果蔬发酵', slug: 'carrot', img: '/images/products/carrot.webp', alt: '金俐奇胡萝卜后生元饮品包装' },
+  { name: '蓝莓后生元饮品', en: 'BLUEBERRY POSTBIOTIC DRINK', series: '果蔬发酵', slug: 'blueberry', img: '/images/products/blueberry.webp', alt: '金俐奇蓝莓后生元饮品包装' },
+  { name: '哈佛蔬菜后生元饮品', en: 'HARVARD VEGETABLE POSTBIOTIC DRINK', series: '果蔬发酵', slug: 'harvard', img: '/images/products/harvard.webp', alt: '金俐奇哈佛蔬菜后生元饮品包装' },
+  { name: '人参黄芪后生元气饮', en: 'GINSENG & ASTRAGALUS POSTBIOTIC DRINK', series: '药食同源', slug: 'ginseng-astragalus', img: '/images/categories/herbal-ginseng.webp', alt: '金俐奇人参黄芪后生元气饮礼盒装' },
+  { name: '灵芝酸枣仁后生元晚安饮', en: 'GANODERMA & SPINE DATE SEED POSTBIOTIC DRINK', series: '药食同源', slug: 'lingzhi-jujube', img: '/images/categories/herbal-jujube.webp', alt: '金俐奇灵芝酸枣仁后生元晚安饮礼盒装' },
+  { name: '发酵豆奶（豆乳）饮料', en: 'FERMENTED SOY MILK DRINK', series: '发酵豆奶', slug: 'soy-milk', img: '/images/categories/soy-milk.webp', alt: '金俐奇发酵豆奶（豆乳）饮料包装' },
+  { name: '雪莲菌发酵物复合莓果饮', en: 'KEFIR FERMENT BERRY DRINK', series: '技术赋能', slug: 'kefir-berry', img: '/images/products/kefir-berry-square.webp', alt: '金俐奇雪莲菌发酵物复合莓果饮礼盒装' },
+  { name: '后生元蜜梨石斛饮', en: 'PEAR & DENDROBIUM POSTBIOTIC DRINK', series: '技术赋能', slug: 'pear-dendrobium', img: '/images/categories/tech-pear.webp', alt: '金俐奇后生元蜜梨石斛饮礼盒装' },
+];
+
+// CollectionPage + ItemList：AI 与搜索引擎可读取全部八款产品
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: '金俐奇产品中心',
+  url: `${BRAND.siteUrl}/products`,
+  description,
+  inLanguage: 'zh-CN',
+  isPartOf: { '@type': 'WebSite', name: BRAND.nameFull, url: BRAND.siteUrl },
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: cards.length,
+    itemListElement: cards.map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: c.name,
+      url: `${BRAND.siteUrl}/products/${c.slug}`,
+    })),
+  },
+};
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <!-- 首屏 -->
+  <section class="section bg-canvas">
+    <div class="container-x">
+      <span class="eyebrow">OUR DRINKS · 产品中心</span>
+      <h1 class="mt-6 max-w-[880px] text-display text-ink">
+        同一种<span class="text-brand">发酵底气</span>
+      </h1>
+      <figure class="mt-12">
+        <img
+          src="/images/products/veggie-spread.webp"
+          alt="胡萝卜、蓝莓、牛油果、甜菜根、南瓜等新鲜果蔬的俯拍横幅，金俐奇发酵饮品的植物原料"
+          width="1800"
+          height="600"
+          loading="eager"
+          fetchpriority="high"
+          class="h-auto w-full rounded-2xl"
+        />
+        <figcaption class="mt-3 text-meta text-ink-soft">
+          植物基发酵——来自地理标志产地的果蔬与药食同源原料，覆盖金俐奇全线产品（品牌物料图）
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 八款产品卡片：4×2 -->
+  <section class="section bg-surface">
+    <div class="container-x">
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {cards.map((c) => (
+          <article class="flex flex-col border border-line bg-surface">
+            <div class="card-img">
+              <img
+                src={c.img}
+                width="600"
+                height="600"
+                alt={c.alt}
+                loading="lazy"
+                class="h-full w-full object-contain p-4"
+              />
+            </div>
+            <div class="flex flex-1 flex-col p-5">
+              <span class="text-[11px] font-bold tracking-[0.16em] text-brand">{c.series}</span>
+              <h2 class="mt-2 text-[17px] font-semibold leading-snug text-ink">{c.name}</h2>
+              <div class="mt-1.5 text-[10px] font-bold tracking-[0.1em] text-ink-soft/70">{c.en}</div>
+              <a
+                href={`/products/${c.slug}`}
+                class="btn btn-outline mt-auto w-full self-stretch pt-2.5 pb-2.5 text-center"
+              >
+                查看详情
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 合规声明 -->
+  <section class="bg-canvas">
+    <div class="container-x py-10 text-meta leading-[1.9] text-ink-soft">
+      <p class="mt-2">
+        「哈佛」为产品名称，配方思路参考公开的蔬菜汤配比，与哈佛大学及其关联机构无任何合作或授权关系。
+      </p>
+    </div>
+  </section>
+</BaseLayout>

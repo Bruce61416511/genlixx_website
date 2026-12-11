@@ -1,0 +1,393 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContentPlanningSlot from '../../components/ContentPlanningSlot.astro';
+import { BRAND, titleSuffix } from '../../consts';
+import { PRODUCTS, type Product } from '../../data/products';
+
+export function getStaticPaths() {
+  return PRODUCTS.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+
+const { product } = Astro.props as { product: Product };
+const p = product;
+
+const title = `${p.name}｜${titleSuffix}`;
+const description = `${p.name}：${p.positioning}规格 ${p.spec}，${p.reports.length} 份第三方检测报告（${[
+  ...new Set(p.reports.map((r) => r.org)),
+].join('、')}）可核验、可下载。`;
+
+const netWeight = p.spec.split('/')[0];
+
+// Product + BreadcrumbList：参数走 additionalProperty，不写 offers（官网不做线上交易）
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: p.name,
+    description: p.positioning,
+    url: `${BRAND.siteUrl}/products/${p.slug}`,
+    image: [`${BRAND.siteUrl}/images/products/${p.slug}@2x.webp`],
+    brand: { '@type': 'Brand', name: BRAND.nameFull },
+    category: '植物基发酵饮品 / 后生元饮品',
+    additionalProperty: [
+      { '@type': 'PropertyValue', name: '规格', value: p.spec },
+      { '@type': 'PropertyValue', name: '贮存条件', value: p.storage },
+      { '@type': 'PropertyValue', name: '保质期', value: p.shelfLife },
+      { '@type': 'PropertyValue', name: '检测报告编号', value: p.reports.map((r) => r.id).join('、') },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: BRAND.siteUrl },
+      { '@type': 'ListItem', position: 2, name: '产品中心', item: `${BRAND.siteUrl}/products` },
+      { '@type': 'ListItem', position: 3, name: p.name, item: `${BRAND.siteUrl}/products/${p.slug}` },
+    ],
+  },
+];
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <!-- 首屏：左文右图 -->
+  <section class="bg-canvas">
+    <div class="container-x grid items-center gap-12 py-16 lg:grid-cols-[1.1fr_1fr] lg:py-24">
+      <div>
+        <nav aria-label="面包屑" class="text-[13px] text-ink-soft">
+          <a href="/" class="hover:text-brand">首页</a>
+          <span class="mx-2 text-line">/</span>
+          <a href="/products" class="hover:text-brand">产品中心</a>
+          <span class="mx-2 text-line">/</span>
+          <span class="text-ink">{p.name}</span>
+        </nav>
+
+        <span class="eyebrow mt-8">PRODUCT {String(p.order).padStart(2, '0')} · {p.series}</span>
+        <h1 class="mt-5 text-display text-ink">
+          <span class="text-brand">{p.name.replace('后生元饮品', '')}</span>后生元饮品
+        </h1>
+        <div class="mt-3 text-[12px] font-bold tracking-[0.14em] text-ink-soft">
+          {p.nameEn.toUpperCase()}
+        </div>
+        <p class="mt-6 max-w-[520px] text-lead text-ink-soft">{p.positioning}</p>
+
+        <div class="mt-9 flex flex-wrap gap-3.5">
+          <a href="#reports" class="btn btn-primary">看检测报告</a>
+          <a href="/products" class="btn btn-outline">全部产品</a>
+        </div>
+      </div>
+
+      <div class="mx-auto w-full max-w-[420px]">
+        <img
+          src={`/images/products/${p.slug}.webp`}
+          srcset={`/images/products/${p.slug}.webp 1x, /images/products/${p.slug}@2x.webp 2x`}
+          width="960"
+          height="960"
+          alt={p.alt}
+          loading="eager"
+          fetchpriority="high"
+          class="h-auto w-full"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 关键数据条 -->
+  <section class="border-y border-line bg-surface">
+    <div class="container-x grid grid-cols-2 md:grid-cols-4">
+      {[
+        { num: '24H', lbl: '恒温发酵' },
+        { num: String(p.reports.length), unit: '份', lbl: '第三方检测报告' },
+        { num: netWeight, lbl: '每袋净含量 · 7 袋/盒' },
+        { num: '常温', lbl: '保存 · 无需冷链' },
+      ].map((f, i) => (
+        <div
+          class:list={[
+            'border-line px-5 py-8',
+            i % 2 === 0 && 'border-r',
+            i < 3 && 'md:border-r',
+            i < 2 && 'border-b md:border-b-0',
+          ]}
+        >
+          <div class="flex items-baseline gap-1.5">
+            <span class="tnum text-[26px] font-bold leading-none text-brand">{f.num}</span>
+            {f.unit && <span class="text-[13px] font-semibold text-ink-soft">{f.unit}</span>}
+          </div>
+          <div class="mt-2.5 text-[13px] text-ink-soft">{f.lbl}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 产品说明 -->
+  <section class="section bg-surface">
+    <div class="container-x grid gap-12 lg:grid-cols-[1.15fr_1fr]">
+      <div>
+        <span class="eyebrow">ABOUT THIS DRINK</span>
+        <h2 class="mt-5 text-h2 text-ink">关于这一款</h2>
+        <p class="mt-5 max-w-[560px] text-[15px] leading-[1.9] text-ink-soft">{p.positioning}</p>
+
+        {p.ingredient && (
+          <figure class="mt-8 max-w-[440px]">
+            <img
+              src={p.ingredient.src}
+              alt={p.ingredient.alt}
+              width="1000"
+              height="1200"
+              loading="lazy"
+              class="h-auto w-full rounded-2xl"
+            />
+            <figcaption class="mt-3 text-meta text-ink-soft">{p.ingredient.caption}</figcaption>
+          </figure>
+        )}
+
+        <h3 class="mt-10 text-h3 text-ink">工艺</h3>
+        <ul class="mt-4 space-y-3">
+          {p.process.map((item) => (
+            <li class="flex gap-3 text-[14px] leading-[1.8] text-ink-soft">
+              <span class="mt-[9px] block h-[5px] w-[5px] flex-none bg-brand"></span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+
+        {p.flavor && (
+          <>
+            <h3 class="mt-10 text-h3 text-ink">风味与口感</h3>
+            <p class="mt-4 max-w-[560px] text-[14px] leading-[1.8] text-ink-soft">{p.flavor}</p>
+          </>
+        )}
+
+        {p.disclaimer && (
+          <div class="mt-8 border-l-2 border-brand bg-brand-500 px-5 py-4 text-meta leading-[1.9] text-ink">
+            <strong class="font-semibold">名称说明：</strong>{p.disclaimer}
+          </div>
+        )}
+      </div>
+
+      <div>
+        <h3 class="text-h3 text-ink">规格与保存</h3>
+        <dl class="mt-4 border-t border-line">
+          {[
+            { k: '规格', v: p.spec },
+            { k: '贮存条件', v: p.storage },
+            { k: '保质期', v: p.shelfLife },
+            { k: '食用方式', v: '开袋即饮' },
+            { k: '产品类型', v: '普通食品（非保健食品）' },
+          ].map((row) => (
+            <div class="flex items-baseline justify-between gap-6 border-b border-line py-3.5">
+              <dt class="shrink-0 text-[13px] text-ink-soft">{row.k}</dt>
+              <dd class="text-right text-[14px] font-semibold text-ink">{row.v}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <h3 class="mt-10 text-h3 text-ink">关键实测值</h3>
+        <dl class="mt-4 border-t border-line">
+          {p.headlineFacts.map((f) => (
+            <div class="flex items-baseline justify-between gap-6 border-b border-line py-3.5">
+              <dt class="shrink-0 text-[13px] text-ink-soft">{f.k}</dt>
+              <dd
+                class:list={[
+                  'text-right text-[14px] font-semibold',
+                  f.num ? 'tnum text-[16px] font-bold text-brand' : 'text-ink',
+                ]}
+              >
+                {f.v}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p class="mt-4 text-meta text-ink-soft">
+          每一项都可按报告编号到检测机构查询；完整 PDF 见本页「检测报告」。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 怎么喝 -->
+  {p.serving && p.serving.length > 0 && (
+    <section class="section bg-canvas">
+      <div class="container-x">
+        <div class="max-w-[640px]">
+          <span class="eyebrow">HOW TO ENJOY</span>
+          <h2 class="mt-5 text-h2 text-ink">怎么喝</h2>
+          <p class="mt-4 text-lead text-ink-soft">
+            开袋即饮是基础答案；下面是更多把它用起来的方式。
+          </p>
+        </div>
+        <div class="mt-10 grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
+          {p.servingImage && (
+            <figure class="min-w-0">
+              <img
+                src={p.servingImage.src}
+                alt={p.servingImage.alt}
+                width="900"
+                height="1300"
+                loading="lazy"
+                class="h-auto w-full rounded-2xl"
+              />
+              <figcaption class="mt-3 text-meta text-ink-soft">
+                {p.name} · 饮用场景（品牌物料图，包装以实物为准）
+              </figcaption>
+            </figure>
+          )}
+          <div class:list={['min-w-0 grid gap-4 content-start', p.servingImage ? 'sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2' : 'md:grid-cols-2']}>
+            {p.serving.map((s, i) => (
+              <div class="card flex items-baseline gap-4">
+                <span class="tnum flex-none text-[13px] font-bold text-brand">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div class="min-w-0">
+                  <div class="text-[15px] font-bold text-ink">{s.scene}</div>
+                  <div class="mt-1.5 text-[14px] leading-[1.7] text-ink-soft">{s.detail}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 营养成分表 -->
+  <section class="section bg-surface">
+    <div class="container-x">
+      <div class="max-w-[640px]">
+        <span class="eyebrow">NUTRITION</span>
+        <h2 class="mt-5 text-h2 text-ink">营养成分表</h2>
+        <p class="mt-4 text-lead text-ink-soft">每 100g 实测值，随报告一并公开。</p>
+      </div>
+
+      <div class="mt-10 max-w-[760px] overflow-x-auto">
+        <table class="data-table min-w-[520px]">
+          <caption class="sr-only">{p.name}每 100g 营养成分实测值</caption>
+          <thead>
+            <tr>
+              <th scope="col">项目</th>
+              <th scope="col" class="num">实测值</th>
+              <th scope="col">单位</th>
+              {p.nutrition.rows.some((r) => r.label) && <th scope="col" class="num">标签标示值</th>}
+              {p.nutrition.rows.some((r) => r.nrv) && <th scope="col" class="num">NRV%</th>}
+            </tr>
+          </thead>
+          <tbody>
+            {p.nutrition.rows.map((row) => (
+              <tr>
+                <th scope="row" class="text-left text-[14px] font-normal text-ink">{row.item}</th>
+                <td class="num font-semibold text-ink">{row.value}</td>
+                <td class="text-ink-soft">{row.unit}</td>
+                {p.nutrition.rows.some((r) => r.label) && (
+                  <td class="num text-ink-soft">{row.label ?? '—'}</td>
+                )}
+                {p.nutrition.rows.some((r) => r.nrv) && (
+                  <td class="num text-ink-soft">{row.nrv ?? '—'}</td>
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-5 max-w-[640px] text-meta text-ink-soft">{p.nutrition.note}</p>
+    </div>
+  </section>
+
+  <!-- 检测数据与报告 -->
+  <section id="reports" class="section bg-brand-500">
+    <div class="container-x">
+      <div class="max-w-[640px]">
+        <span class="eyebrow">TEST REPORTS</span>
+        <h2 class="mt-5 text-h2 text-ink">检测数据与<span class="text-brand">报告原件</span></h2>
+        <p class="mt-4 text-lead text-ink-soft">
+          报告由第三方机构出具，可按编号核验；我们只陈列数值，不对结果作额外评价。
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-6 md:grid-cols-2">
+        {p.extraTables.map((t) => (
+          <div class="card min-w-0">
+            <h3 class="text-h3 text-ink">{t.title}</h3>
+            <div class="mt-5 overflow-x-auto">
+              <table class="data-table min-w-[320px]">
+                <thead>
+                  <tr>
+                    {t.head.map((h, i) => (
+                      <th scope="col" class:list={[i > 0 && 'num']}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {t.rows.map((r) => (
+                    <tr>
+                      {r.map((cell, i) =>
+                        i === 0 ? (
+                          <th scope="row" class="text-left text-[14px] font-normal text-ink">{cell}</th>
+                        ) : (
+                          <td class="num text-ink">{cell}</td>
+                        )
+                      )}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {t.note && <p class="mt-4 text-meta text-ink-soft">{t.note}</p>}
+          </div>
+        ))}
+      </div>
+
+      <!-- 报告列表 -->
+      <div class="mt-10 border-t border-line">
+        {p.reports.map((r) => (
+          <article class="border-b border-line py-8">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+              <h3 class="tnum text-[16px] font-bold text-ink">{r.id}</h3>
+              <span class="text-meta text-ink-soft">签发日期 {r.date}</span>
+            </div>
+            <div class="mt-2 text-[13px] text-ink-soft">{r.org}</div>
+            <div class="mt-1 text-[13px] text-ink-soft">样品：{r.sample}</div>
+            <ul class="mt-4 space-y-1.5">
+              {r.highlights.map((h) => (
+                <li class="flex gap-2.5 text-[14px] text-ink">
+                  <span class="mt-[9px] block h-[5px] w-[5px] flex-none bg-brand"></span>
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+            {r.note && <p class="mt-3 text-meta text-ink-soft">{r.note}</p>}
+            <a
+              href={r.pdf}
+              target="_blank"
+              rel="noopener"
+              class="mt-4 inline-block text-[14px] font-semibold text-brand hover:text-brand-deep"
+            >
+              下载完整报告（PDF）→
+            </a>
+          </article>
+        ))}
+      </div>
+
+      <p class="mt-6 max-w-[720px] text-meta text-ink-soft">
+        报告全文由检测机构出具，未经机构书面同意不得部分复制；检测结果仅对送检批次样品负责。
+      </p>
+
+      <ContentPlanningSlot
+        title="第三方检测报告原件预览图"
+        description="目前完整报告 PDF 已可下载。若补充报告封面或原件缩略图，需与对应报告编号、送检样品和下载文件一致。"
+        asset="报告原件预览图"
+      />
+    </div>
+  </section>
+
+  <!-- 合规声明 -->
+  <section class="bg-canvas">
+    <div class="container-x py-10 text-meta leading-[1.9] text-ink-soft">
+      <p class="mt-2">
+        适宜人群、每日饮用量与饮用方式以产品标签及官方说明为准；孕妇、哺乳期及儿童人群的饮食请谨慎，建议咨询专业医生或营养师。
+      </p>
+      <p class="mt-2">
+        专利号 ZL 2018 1 1018241.3 的权利人为杭州百芮生物科技有限公司，本站按实际权利人标注。
+      </p>
+      {p.disclaimer && <p class="mt-2">{p.disclaimer}</p>}
+    </div>
+  </section>
+</BaseLayout>

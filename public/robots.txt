@@ -1,0 +1,40 @@
+# 金俐奇官网 robots.txt
+# GEO 关键：显式放行国内主流 AI / 搜索爬虫，部分建站模板默认屏蔽，务必保留以下规则
+
+# 字节系（豆包 / 今日头条）—— 放行，挡了则豆包这条线归零
+User-agent: Bytespider
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: Sogou
+Allow: /
+
+User-agent: 360Spider
+Allow: /
+
+User-agent: YisouSpider
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# 通用规则
+User-agent: *
+Allow: /
+
+# sitemap 地址（已接入 @astrojs/sitemap，每次 npm run build 自动生成，新增页面自动入清单）
+# AI 站点概览（Markdown 全文，含品牌主体、联系方式、产品线与引用建议）
+# https://www.genlixx.com/llms.txt
+
+Sitemap: https://www.genlixx.com/sitemap-index.xml

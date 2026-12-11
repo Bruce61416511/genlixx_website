@@ -1,0 +1,220 @@
+---
+// 全站布局：Starbucks 式色块节奏 + 金俐奇品牌蓝 VI
+// GEO 关键：每页 canonical / OG / Organization 结构化数据 / 统一品牌描述
+import '../styles/global.css';
+import { BRAND, titleSuffix } from '../consts';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** 页面结构化数据（JSON-LD 对象或数组），由各页面注入 Product/FAQ/Article 等 */
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+  /** 禁止索引（404 / 感谢页等无检索价值的页面用），默认 false 不影响正常页面 */
+  noindex?: boolean;
+}
+
+const { title = titleSuffix, description = BRAND.description, schema, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, BRAND.siteUrl).href;
+const currentPath = Astro.url.pathname;
+
+// Organization 全站基础结构化数据（GEO 模块 3 要求）
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  // 全站唯一的组织节点 ID；各页 JSON-LD 用 { '@id': ... } 引用，避免重复定义实体
+  '@id': `${BRAND.siteUrl}/#organization`,
+  name: BRAND.nameFull,
+  legalName: BRAND.company,
+  description: BRAND.description,
+  url: BRAND.siteUrl,
+  slogan: BRAND.slogan,
+  telephone: '+86-400-6900-508',
+  email: 'bd@genlixx.com',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '江南大道 9 号 智慧之门中心',
+    addressLocality: '杭州市滨江区',
+    addressRegion: '浙江省',
+    addressCountry: 'CN',
+  },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'customer service',
+    telephone: '+86-400-6900-508',
+    email: 'bd@genlixx.com',
+    areaServed: 'CN',
+    availableLanguage: 'zh-CN',
+  },
+  sameAs: [], // 第二阶段补社媒矩阵链接（微信/抖音/小红书等）
+};
+
+const nav = [
+  { href: '/products', label: '产品' },
+  { href: '/about', label: '品牌与工厂' },
+  { href: '/reports', label: '检测报告' },
+  { href: '/faq', label: '常见问题' },
+  { href: '/learn', label: '科普内容' },
+];
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? (
+      <meta name="robots" content="noindex, nofollow" />
+    ) : (
+      <link rel="canonical" href={canonical} />
+    )}
+    <meta name="theme-color" content="#0071CE" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- GEO：全站每页声明 AI 站点概览，便于 LLM 爬虫主动发现 /llms.txt -->
+    <link rel="alternate" type="text/plain" href={`${BRAND.siteUrl}/llms.txt`} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={BRAND.nameFull} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content={`${BRAND.siteUrl}/images/og/og-default.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={`${BRAND.siteUrl}/images/og/og-default.png`} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+  </head>
+  <body class="bg-canvas text-ink">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-pill focus:bg-brand focus:px-5 focus:py-2 focus:text-white"
+      >跳到正文</a
+    >
+
+    <!-- 顶栏：品牌蓝底 + 白字 logo，与浅蓝画布形成强对比 -->
+    <header class="sticky top-0 z-50 border-b border-white/12 bg-brand">
+      <div class="container-x flex h-[72px] items-center justify-between gap-6">
+        <a href="/" class="flex flex-none items-center" aria-label="金俐奇 GENLIXX 首页">
+          <img
+            src="/images/brand/logo-lockup-white.webp"
+            width="2000"
+            height="203"
+            alt="金俐奇 GENLIXX 品牌标识"
+            class="block h-auto w-[min(60vw,360px)] object-contain object-left"
+            fetchpriority="high"
+          />
+          <span class="sr-only">金俐奇 GENLIXX</span>
+        </a>
+
+        <div class="flex items-center gap-8">
+          <nav class="hidden items-center gap-7 text-[14px] lg:flex" aria-label="主导航">
+            {nav.map((item) => (
+              <a
+                href={item.href}
+                class:list={[
+                  'transition-colors duration-200 hover:text-white',
+                  currentPath.startsWith(item.href) ? 'font-bold text-white' : 'text-white/85',
+                ]}
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+          <a href="/contact" class="btn btn-on-deep hidden md:inline-flex">联系我们</a>
+          <button
+            type="button"
+            id="nav-toggle"
+            class="flex h-11 w-11 items-center justify-center rounded-pill text-white lg:hidden"
+            aria-label="打开导航"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav
+        id="mobile-nav"
+        class="absolute inset-x-0 top-full hidden bg-brand-deep px-5 pb-4 pt-2 shadow-lift lg:hidden"
+        aria-label="移动导航"
+      >
+        {nav.map((item) => (
+          <a
+            href={item.href}
+            class="block border-b border-white/12 py-3.5 text-[15px] text-white last:border-0">{item.label}</a>
+        ))}
+        <a href="/contact" class="btn btn-on-deep mt-4 w-full">联系我们</a>
+      </nav>
+    </header>
+
+    <main id="main"><slot /></main>
+
+    <!-- 页脚：深墨，全站唯一深色大面积 -->
+    <footer class="bg-deep text-[13px] text-white/70">
+      <div class="container-x pb-9 pt-16">
+        <div class="flex flex-wrap justify-between gap-10 border-b border-white/12 pb-8">
+          <div class="max-w-[360px]">
+            <a href="/" class="inline-flex items-center" aria-label="金俐奇 GENLIXX 首页">
+              <img
+                src="/images/brand/logo-lockup-footer.webp"
+                width="2000"
+                height="203"
+                alt="金俐奇 GENLIXX 品牌标识"
+                class="block h-auto w-[min(72vw,340px)] object-contain object-left"
+                loading="lazy"
+              />
+              <span class="sr-only">金俐奇 GENLIXX</span>
+            </a>
+            <p class="mt-4 leading-[1.9]">{BRAND.slogan}</p>
+            <p class="mt-2 text-[12px] text-white/50">{BRAND.company}</p>
+          </div>
+
+          <div class="flex flex-wrap gap-x-16 gap-y-6">
+            <div>
+              <div class="mb-3 text-[12px] font-bold tracking-[0.14em] text-white/45">了解</div>
+              <div class="flex flex-col gap-2.5">
+                <a href="/products" class="hover:text-white">产品</a>
+                <a href="/about" class="hover:text-white">品牌与工厂</a>
+                <a href="/reports" class="hover:text-white">检测报告</a>
+              </div>
+            </div>
+            <div>
+              <div class="mb-3 text-[12px] font-bold tracking-[0.14em] text-white/45">内容</div>
+              <div class="flex flex-col gap-2.5">
+                <a href="/faq" class="hover:text-white">常见问题</a>
+                <a href="/learn" class="hover:text-white">科普内容</a>
+                <a href="/contact" class="hover:text-white">联系我们</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-between gap-3 pt-6 text-[12px] text-white/45">
+          <p class="max-w-[720px] leading-[1.8]">{BRAND.complianceNote}</p>
+          <p>© 2026 金俐奇 GENLIXX</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const toggle = document.getElementById('nav-toggle');
+      const panel = document.getElementById('mobile-nav');
+      toggle?.addEventListener('click', () => {
+        const open = panel?.classList.toggle('hidden') === false;
+        toggle.setAttribute('aria-expanded', String(open));
+      });
+    </script>
+  </body>
+</html>

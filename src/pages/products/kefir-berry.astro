@@ -1,0 +1,322 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContentPlanningSlot from '../../components/ContentPlanningSlot.astro';
+import { BRAND, titleSuffix } from '../../consts';
+
+const title = `雪莲菌发酵物复合莓果饮｜${titleSuffix}`;
+const description =
+  '金俐奇雪莲菌发酵物复合莓果饮：雪莲菌发酵物（15%）与多种莓果汁复合，750mL（25mL×30支），复合果蔬汁饮料。配料表、营养成分表及第三方检测报告 WT2026060565 公开；普通食品，不宣称功效。';
+
+// 标签数据来自产品标签实物图（详情_10.jpg）——做成真文字，AI/爬虫可直接抓取
+const ingredients =
+  '水、雪莲菌发酵物（15%）（植物乳植杆菌 PQQ-1、长双歧杆菌婴儿亚种、瑞士乳杆菌、乳清蛋白粉、乳糖、胶原蛋白肽、雪莲培养物）、浓缩苹果清汁、赤藓糖醇、蓝莓浓缩汁、树莓果浆、阿萨伊果浓缩汁、浓缩红西柚汁、吡咯并喹啉醌二钠盐（PQQ）';
+
+const nutrition = [
+  { item: '能量', value: '228', unit: 'kJ', nrv: '3%' },
+  { item: '蛋白质', value: '1.7', unit: 'g', nrv: '3%' },
+  { item: '脂肪', value: '0', unit: 'g', nrv: '0%' },
+  { item: '— 饱和脂肪', value: '0', unit: 'g', nrv: '0%' },
+  { item: '碳水化合物', value: '11.7', unit: 'g', nrv: '4%' },
+  { item: '— 糖', value: '10.3', unit: 'g', nrv: '—' },
+  { item: '钠', value: '21', unit: 'mg', nrv: '1%' },
+];
+
+// 第三方检测报告 WT2026060565（浙江优科检测，2026-07-02 签发）已到位，写入报告编号；仅列实测数值，不作判定
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: '雪莲菌发酵物复合莓果饮',
+    description,
+    url: `${BRAND.siteUrl}/products/kefir-berry`,
+    image: [`${BRAND.siteUrl}/images/products/kefir-berry.webp`],
+    brand: { '@type': 'Brand', name: BRAND.nameFull },
+    category: '复合果蔬汁饮料',
+    additionalProperty: [
+      { '@type': 'PropertyValue', name: '食品名称', value: '雪莲菌发酵物复合莓果饮' },
+      { '@type': 'PropertyValue', name: '产品类别', value: '复合果蔬汁饮料' },
+      { '@type': 'PropertyValue', name: '净含量', value: '750mL（25mL×30支）' },
+      { '@type': 'PropertyValue', name: '配料', value: ingredients },
+      { '@type': 'PropertyValue', name: '雪莲菌发酵物含量', value: '15%' },
+      { '@type': 'PropertyValue', name: '检测报告编号', value: 'WT2026060565' },
+    ],
+    nutrition: {
+      '@type': 'NutritionInformation',
+      servingSize: '100mL',
+      calories: '228 kJ',
+      proteinContent: '1.7 g',
+      fatContent: '0 g',
+      carbohydrateContent: '11.7 g',
+      sodiumContent: '21 mg',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: BRAND.siteUrl },
+      { '@type': 'ListItem', position: 2, name: '产品中心', item: `${BRAND.siteUrl}/products` },
+      { '@type': 'ListItem', position: 3, name: '雪莲菌发酵物复合莓果饮', item: `${BRAND.siteUrl}/products/kefir-berry` },
+    ],
+  },
+];
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <!-- 首屏 -->
+  <section class="bg-canvas">
+    <div class="container-x grid items-center gap-12 py-16 lg:grid-cols-[1fr_1fr] lg:py-24">
+      <div>
+        <nav aria-label="面包屑" class="text-[13px] text-ink-soft">
+          <a href="/" class="hover:text-brand">首页</a>
+          <span class="mx-2 text-line">/</span>
+          <a href="/products" class="hover:text-brand">产品中心</a>
+          <span class="mx-2 text-line">/</span>
+          <span class="text-ink">雪莲菌发酵物复合莓果饮</span>
+        </nav>
+
+        <span class="eyebrow mt-8">PRODUCT 04 · 技术赋能发酵功能饮</span>
+        <h1 class="mt-5 text-display text-ink">
+          <span class="text-brand">雪莲菌</span>发酵物复合莓果饮
+        </h1>
+        <div class="mt-3 text-[12px] font-bold tracking-[0.14em] text-ink-soft">
+          TIBICOS FERMENT MIXED BERRIES DRINK
+        </div>
+        <p class="mt-6 max-w-[520px] text-lead text-ink-soft">
+          以雪莲菌发酵物为核心原料，与蓝莓、树莓、阿萨伊等莓果汁复合的果蔬汁饮料。标签信息如实公开，普通食品，不宣称功效。
+        </p>
+
+        <div class="mt-9 flex flex-wrap gap-3.5">
+          <a href="#label" class="btn btn-primary">看标签与营养表</a>
+          <a href="/contact" class="btn btn-outline">咨询这款产品</a>
+        </div>
+      </div>
+
+      <div class="mx-auto w-full max-w-[440px]">
+        <img
+          src="/images/products/kefir-berry.webp"
+          alt="金俐奇雪莲菌发酵物复合莓果饮，750mL 盒装与 25mL 瓶装实拍，标注雪莲菌发酵物 15%"
+          width="1823"
+          height="1442"
+          loading="eager"
+          fetchpriority="high"
+          class="h-auto w-full rounded-2xl"
+        />
+        <p class="mt-3 text-meta text-ink-soft">产品实拍（包装信息以实物标签为准）</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关键数据条 -->
+  <section class="border-y border-line bg-surface">
+    <div class="container-x grid grid-cols-2 md:grid-cols-4">
+      {[
+        { num: '15', unit: '%', lbl: '雪莲菌发酵物添加量' },
+        { num: '750', unit: 'mL', lbl: '净含量 · 25mL×30支' },
+        { num: '24H', lbl: '恒温发酵' },
+        { num: '普通', lbl: '食品 · 非保健食品' },
+      ].map((f, i) => (
+        <div
+          class:list={[
+            'border-line px-5 py-8',
+            i % 2 === 0 && 'border-r',
+            i < 3 && 'md:border-r',
+            i < 2 && 'border-b md:border-b-0',
+          ]}
+        >
+          <div class="flex items-baseline gap-1.5">
+            <span class="tnum text-[26px] font-bold leading-none text-brand">{f.num}</span>
+            {f.unit && <span class="text-[13px] font-semibold text-ink-soft">{f.unit}</span>}
+          </div>
+          <div class="mt-2.5 text-[13px] text-ink-soft">{f.lbl}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <ContentPlanningSlot
+    title="雪莲菌复合莓果饮的应用场景"
+    description="补充适用场景和对应实拍图，说明产品形态、饮用方式及适用信息来源；不将场景描述扩写为未经验证的功效承诺。"
+    asset="产品应用场景图"
+  />
+
+  <!-- 标签信息：产品信息 + 配料（真文字，GEO 可抓取） -->
+  <section id="label" class="section bg-canvas">
+    <div class="container-x grid gap-12 lg:grid-cols-[1fr_1fr]">
+      <div class="min-w-0">
+        <span class="eyebrow">PRODUCT LABEL</span>
+        <h2 class="mt-5 text-h2 text-ink">产品信息与配料</h2>
+        <p class="mt-4 text-lead text-ink-soft">以下内容按产品标签如实转录，不使用图片承载文字。</p>
+
+        <dl class="mt-8 border-t border-line">
+          {[
+            { k: '食品名称', v: '雪莲菌发酵物复合莓果饮' },
+            { k: '产品类别', v: '复合果蔬汁饮料' },
+            { k: '净含量', v: '750mL（25mL×30支）' },
+            { k: '保质期 / 贮存', v: '以产品标签标注为准' },
+          ].map((row) => (
+            <div class="flex items-baseline justify-between gap-6 border-b border-line py-3.5">
+              <dt class="shrink-0 text-[13px] text-ink-soft">{row.k}</dt>
+              <dd class="text-right text-[14px] font-semibold text-ink">{row.v}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <h3 class="mt-10 text-h3 text-ink">配料表</h3>
+        <p class="mt-4 text-[14px] leading-[1.9] text-ink-soft">{ingredients}</p>
+        <p class="mt-4 text-meta text-ink-soft">
+          配料按标签标示顺序排列；雪莲菌发酵物添加量为 15%。完整配料与过敏原信息以产品标签为准。
+        </p>
+      </div>
+
+      <div class="min-w-0">
+        <h3 class="text-h3 text-ink">营养成分表</h3>
+        <p class="mt-3 text-[14px] text-ink-soft">每 100mL</p>
+        <div class="mt-5 overflow-x-auto">
+          <table class="data-table min-w-[380px]">
+            <caption class="sr-only">雪莲菌发酵物复合莓果饮每 100mL 营养成分表</caption>
+            <thead>
+              <tr>
+                <th scope="col">项目</th>
+                <th scope="col" class="num">每 100mL</th>
+                <th scope="col">NRV%</th>
+              </tr>
+            </thead>
+            <tbody>
+              {nutrition.map((row) => (
+                <tr>
+                  <th scope="row" class="text-left text-[14px] font-normal text-ink">{row.item}</th>
+                  <td class="num font-semibold text-ink">{row.value} {row.unit}</td>
+                  <td class="num text-ink-soft">{row.nrv}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-4 text-meta text-ink-soft">
+          数据来源：产品标签营养成分表；NRV% 按 GB 28050 标示。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 检测数据与报告：来自 WT2026060565 实测值 -->
+  <section id="reports" class="section border-y border-line bg-surface">
+    <div class="container-x">
+      <div class="max-w-[640px]">
+        <span class="eyebrow">TEST REPORTS</span>
+        <h2 class="mt-5 text-h2 text-ink">检测数据与<span class="text-brand">报告原件</span></h2>
+        <p class="mt-4 text-lead text-ink-soft">
+          报告由浙江优科检测技术有限公司出具，可按编号核验。报告结论为"仅提供实测数据，不作判定"，我们据此只陈列数值，不对结果作额外评价。
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-8 lg:grid-cols-[1fr_1fr]">
+        <div class="min-w-0">
+          <h3 class="text-h3 text-ink">实测数值</h3>
+          <p class="mt-3 text-[14px] text-ink-soft">每 100g，单位随检测报告标注</p>
+          <div class="mt-5 overflow-x-auto">
+            <table class="data-table min-w-[360px]">
+              <caption class="sr-only">雪莲菌发酵物复合莓果饮第三方检测实测值（每 100g）</caption>
+              <thead>
+                <tr>
+                  <th scope="col">项目</th>
+                  <th scope="col" class="num">实测值</th>
+                  <th scope="col">单位</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  { k: '能量', v: '228', u: 'kJ/100g' },
+                  { k: '蛋白质', v: '1.66', u: 'g/100g' },
+                  { k: '脂肪', v: '0.13', u: 'g/100g' },
+                  { k: '碳水化合物', v: '11.7', u: 'g/100g' },
+                  { k: '钠', v: '13.5', u: 'mg/100g' },
+                  { k: '水分', v: '86.6', u: 'g/100g' },
+                  { k: '灰分', v: '0.021', u: 'g/100g' },
+                  { k: '饱和脂肪', v: '未检出（&lt;0.012）', u: 'g/100g' },
+                ].map((row) => (
+                  <tr>
+                    <th scope="row" class="text-left text-[14px] font-normal text-ink">{row.k}</th>
+                    <td class="num font-semibold text-ink" set:html={row.v}></td>
+                    <td class="num text-ink-soft">{row.u}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-4 text-meta text-ink-soft">
+            注：标注 * 的项目（能量、钠、碳水化合物、饱和脂肪）未通过 CNAS 认可。实测值取自报告"检测结果"页，与上方产品标签标示值口径不同，不互相替代。
+          </p>
+        </div>
+
+        <div class="min-w-0">
+          <div class="card">
+            <span class="text-[12px] font-bold tracking-[0.14em] text-brand">REPORT · 报告可核验</span>
+            <h3 class="mt-4 text-h3 text-ink">第三方检测报告</h3>
+            <dl class="mt-5 border-t border-line">
+              {[
+                { k: '报告编号', v: 'WT2026060565' },
+                { k: '检测机构', v: '浙江优科检测技术有限公司' },
+                { k: '签发日期', v: '2026-07-02' },
+                { k: '样品名称', v: '雪莲菌发酵物复合莓果饮' },
+                { k: '规格', v: '25mL/支 · 30 支' },
+                { k: '委托单位', v: '杭州百芮生物科技有限公司' },
+                { k: '检测类型', v: '委托检测' },
+              ].map((row) => (
+                <div class="flex items-baseline justify-between gap-6 border-b border-line py-3.5">
+                  <dt class="shrink-0 text-[13px] text-ink-soft">{row.k}</dt>
+                  <dd class="text-right text-[13px] font-semibold text-ink">{row.v}</dd>
+                </div>
+              ))}
+            </dl>
+            <a href="/reports/WT2026060565.pdf" class="btn btn-primary mt-6 inline-flex" target="_blank" rel="noopener">
+              下载完整报告（PDF）→
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <p class="mt-8 max-w-[720px] text-meta text-ink-soft">
+        报告全文由检测机构出具，未经机构书面同意不得部分复制；检测结果仅对送检批次样品负责。这里不用"合格/更优"等结论代替报告本身，所有数据以检测机构出具的原件为准。
+      </p>
+    </div>
+  </section>
+
+  <!-- 生产实景 -->
+  <section class="section bg-brand-500">
+    <div class="container-x">
+      <div class="max-w-[640px]">
+        <span class="eyebrow">PRODUCTION</span>
+        <h2 class="mt-5 text-h2 text-ink">生产实景</h2>
+        <p class="mt-4 text-lead text-ink-soft">
+          生产环节由具备 SC 资质的合作工厂承担。以下为车间实拍。
+        </p>
+      </div>
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        {[
+          { src: '/images/about/factory-hall.webp', alt: '食品生产车间俯瞰，发酵设备与输送管线', cap: '发酵车间全景' },
+          { src: '/images/about/factory-line-new.webp', alt: '净化车间内的生产线与灌装设备', cap: '生产线与灌装' },
+          { src: '/images/about/factory-tanks-hall.webp', alt: '不锈钢发酵罐群与搅拌设备', cap: '发酵罐群' },
+        ].map((im) => (
+          <figure class="card min-w-0 overflow-hidden">
+            <img src={im.src} alt={im.alt} width="770" height="430" loading="lazy" class="h-auto w-full" />
+            <figcaption class="px-4 py-3 text-meta text-ink-soft">{im.cap}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 合规声明 -->
+  <section class="bg-canvas">
+    <div class="container-x py-10 text-meta leading-[1.9] text-ink-soft">
+      <p class="mt-2">
+        本品为复合果蔬汁饮料，不宣称保健功能，不用于疾病预防或治疗。配料与营养信息以产品标签为准。
+      </p>
+      <p class="mt-2">
+        第三方检测报告 WT2026060565（浙江优科检测，2026-07-02）已在本页公开，仅陈列实测数值，不作合格判定。
+      </p>
+    </div>
+  </section>
+</BaseLayout>

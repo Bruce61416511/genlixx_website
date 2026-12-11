@@ -1,0 +1,114 @@
+---
+// 科普文章详情页（/learn/[slug]）
+// 结构化数据：BlogPosting（作者 / 日期 / 标题），声明区由模板统一注入，正文只管内容
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRAND, titleSuffix } from '../../consts';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles', ({ data }) => !data.draft);
+  return articles.map((a) => ({
+    params: { slug: a.id },
+    props: { article: a },
+  }));
+}
+
+const { article } = Astro.props;
+const { data } = article;
+const { Content } = await render(article);
+
+const title = `${data.title}｜${titleSuffix}`;
+const fmt = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+const notices = [
+  '本文为大众科普内容，仅供参考，不构成医疗建议，也不替代医生诊治。',
+  '如有持续的肠胃不适或健康疑问，请及时就医。',
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: data.title,
+  description: data.description,
+  datePublished: fmt(data.pubDate),
+  dateModified: fmt(data.updatedDate ?? data.pubDate),
+  inLanguage: 'zh-CN',
+  // author / publisher 只以 @id 引用全站唯一 Organization（正本由 BaseLayout 在同一页注入）：
+  // 本页不再出现第二个 @type: Organization；实体全部字段由正本承载，解析器按 @id 合并取值
+  author: { '@id': `${BRAND.siteUrl}/#organization` },
+  publisher: { '@id': `${BRAND.siteUrl}/#organization` },
+  mainEntityOfPage: `${BRAND.siteUrl}/learn/${article.id}/`,
+  keywords: data.tags.join(', '),
+};
+
+// 相关阅读：同站内链（产品 / FAQ / 检测报告）
+const related = [
+  { href: '/products', label: '三款后生元饮品的原料与实测数据' },
+  { href: '/faq', label: '常见问题：配料、储存与饮用' },
+  { href: '/reports', label: '第三方检测报告全文' },
+];
+---
+
+<BaseLayout title={title} description={data.description} schema={schema}>
+  <!-- 首屏 -->
+  <section class="section bg-canvas">
+    <div class="container-x">
+      <nav aria-label="面包屑" class="flex flex-wrap items-center gap-2 text-[13px] text-ink-soft">
+        <a href="/" class="hover:text-brand">首页</a>
+        <span aria-hidden="true">/</span>
+        <a href="/learn" class="hover:text-brand">科普内容</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-ink">{data.category}</span>
+      </nav>
+      <span class="eyebrow mt-8">{data.category.toUpperCase()} · 科普</span>
+      <h1 class="mt-6 max-w-[820px] text-h2 md:text-display text-ink">{data.title}</h1>
+      <div class="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-meta text-ink-soft">
+        <span>发布 {fmt(data.pubDate)}</span>
+        {data.updatedDate && <span>更新 {fmt(data.updatedDate)}</span>}
+        <span>{data.author}</span>
+        {data.tags.length > 0 && <span>{data.tags.join(' · ')}</span>}
+      </div>
+    </div>
+  </section>
+
+  <!-- 正文 -->
+  <section class="bg-surface">
+    <div class="container-x py-16">
+      <article class="md-body mx-auto">
+        <Content />
+      </article>
+
+      <!-- 相关阅读 -->
+      <aside class="mx-auto mt-14 max-w-[720px]">
+        <h2 class="text-h3 text-ink">相关阅读</h2>
+        <ul class="mt-5 grid gap-3">
+          {related.map((r) => (
+            <li class="card flex min-w-0 items-center justify-between gap-4 py-4">
+              <span class="text-[14px] text-ink">{r.label}</span>
+              <a href={r.href} class="flex-none text-[13px] font-semibold text-brand hover:text-brand-deep"
+                >查看 →</a
+              >
+            </li>
+          ))}
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 声明 -->
+  <section class="bg-brand-500">
+    <div class="container-x py-12">
+      <h2 class="text-h3 text-ink">阅读前请先看这三条</h2>
+      <ol class="mt-6 max-w-[760px] space-y-3">
+        {notices.map((n, i) => (
+          <li class="flex gap-4 text-[14px] leading-[1.9] text-ink">
+            <span class="tnum flex-none text-[14px] font-bold text-brand">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <span>{n}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</BaseLayout>

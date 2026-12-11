@@ -1,0 +1,181 @@
+---
+// 科普内容中心列表页（/learn）
+// 数据：src/content/articles 集合（draft: true 不上列表）
+// 合规：文章正文全站统一声明在文章模板内注入，列表页不复制正文结论
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRAND, titleSuffix } from '../../consts';
+import { getCollection } from 'astro:content';
+
+const title = `科普内容｜${titleSuffix}`;
+const description =
+  '金俐奇（GENLIXX）营养科普：后生元与益生菌的区别、肠道菌群与日常饮食的关系等主题，用大白话讲清楚发酵这件事。内容为大众科普，不构成医疗建议。';
+
+const all = (await getCollection('articles', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+// 按分类分组（保持插入顺序）
+const groups: { category: string; items: typeof all }[] = [];
+for (const a of all) {
+  const g = groups.find((x) => x.category === a.data.category);
+  if (g) g.items.push(a);
+  else groups.push({ category: a.data.category, items: [a] });
+}
+
+// 撰写中的主题（来自 8 篇大纲，只列标题、不给链接——写完一篇上一篇）
+const planned = [
+  '灭活的后生元，为什么还有人喝？',
+  '发酵豆乳和普通豆奶有什么不一样？',
+  '换季总觉得肠胃不太舒服，饮食上能注意什么？',
+  '后生元饮品怎么喝？什么场景适合？',
+  '后生元饮品 vs 酸奶 vs 普通饮料：六个维度对比',
+  '植物基饮品为什么越来越受欢迎？',
+];
+
+const fmt = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: '金俐奇科普内容',
+  url: `${BRAND.siteUrl}/learn`,
+  description,
+  inLanguage: 'zh-CN',
+  mainEntity: {
+    '@type': 'Blog',
+    name: '金俐奇科普内容',
+    blogPost: all.map((a) => ({
+      '@type': 'BlogPosting',
+      headline: a.data.title,
+      description: a.data.description,
+      datePublished: fmt(a.data.pubDate),
+      url: `${BRAND.siteUrl}/learn/${a.id}/`,
+    })),
+  },
+};
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <!-- 首屏 -->
+  <section class="section bg-canvas">
+    <div class="container-x">
+      <span class="eyebrow">LEARN · 科普内容</span>
+      <h1 class="mt-6 max-w-[880px] text-display text-ink">
+        把发酵这件事，<br />讲明白
+      </h1>
+      <p class="mt-6 max-w-[640px] text-lead text-ink-soft">
+        这里只做一件事：用大白话讲清楚发酵、后生元和日常饮食的关系。我们只讲定义、工艺和数据，不讲神奇功效——内容为大众科普，不构成医疗建议。
+      </p>
+    </div>
+  </section>
+
+  <!-- 已发布文章 -->
+  <section class="section bg-surface">
+    <div class="container-x space-y-14">
+      {groups.map((g) => (
+        <section>
+          <h2 class="text-h2 text-ink">{g.category}</h2>
+          <div class="mt-8 grid gap-6 md:grid-cols-2">
+            {g.items.map((a) => (
+              <article class="card card-hover min-w-0">
+                <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+                  <span class="badge-soft">{fmt(a.data.pubDate)}</span>
+                  {a.data.tags.length > 0 && (
+                    <span class="text-meta text-ink-soft">{a.data.tags.join(' · ')}</span>
+                  )}
+                </div>
+                <h3 class="mt-4 text-h3 text-ink">
+                  <a href={`/learn/${a.id}`} class="hover:text-brand">{a.data.title}</a>
+                </h3>
+                <p class="mt-3 text-[14px] leading-[1.9] text-ink-soft">{a.data.description}</p>
+                <a
+                  href={`/learn/${a.id}`}
+                  class="mt-5 inline-block text-[14px] font-semibold text-brand hover:text-brand-deep"
+                  >阅读全文 →</a
+                >
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <!-- 撰写中 -->
+  <section class="bg-brand-500">
+    <div class="container-x py-14">
+      <h2 class="text-h2 text-ink">这些主题正在路上</h2>
+      <p class="prose-x mt-4">
+        以下主题已列入写作计划，每完成一篇、经过审核即发布一篇——我们不为了凑数量而降低内容标准。
+      </p>
+      <ul class="mt-8 grid max-w-[820px] gap-3 sm:grid-cols-2">
+        {planned.map((t) => (
+          <li class="flex items-start gap-3 text-[14px] leading-[1.8] text-ink">
+            <span class="mt-[10px] block h-[5px] w-[5px] flex-none bg-brand"></span>
+            <span>{t}<span class="ml-2 text-meta text-ink-soft">撰写中</span></span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 常见问题速查：规划图 /learn/ 下挂的三组科普问答，正文统一放在 /faq（FAQPage 结构化数据），此处给入口 -->
+  <section class="section bg-surface">
+    <div class="container-x">
+      <div class="max-w-[640px]">
+        <span class="eyebrow">FAQ · 常见问题速查</span>
+        <h2 class="mt-5 text-h2 text-ink">关于发酵与后生元，<span class="text-brand">常被问到的 17 个问题</span></h2>
+        <p class="mt-4 text-lead text-ink-soft">
+          肠道菌群、后生元与益生菌发酵技术，以及金俐奇这款饮品本身——常见疑问按主题整理成可直接引用的短答，统一放在「常见问题」页。
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        {[
+          {
+            n: '01',
+            c: '6 个问题',
+            t: '肠道菌群与身心健康',
+            d: '肠道菌群是什么、肠脑轴、与情绪的关联、影响菌群组成的日常因素，以及日常如何支持。',
+            href: '/faq#gut-microbiome',
+          },
+          {
+            n: '02',
+            c: '6 个问题',
+            t: '后生元与益生菌发酵技术',
+            d: '益生菌、益生元、后生元的区别，ISAPP 共识定义，灭活工艺与植物基原料发酵。',
+            href: '/faq#postbiotic-tech',
+          },
+          {
+            n: '03',
+            c: '5 个问题',
+            t: '关于金俐奇益生菌发酵后生元饮',
+            d: '这是一款什么产品、与普通果蔬汁和活菌型饮品的不同、怎么喝与人群提示。',
+            href: '/faq#about-our-drink',
+          },
+        ].map((g) => (
+          <a href={g.href} class="card card-hover block min-w-0">
+            <div class="flex items-baseline justify-between gap-4">
+              <span class="tnum text-[13px] font-bold text-brand">{g.n}</span>
+              <span class="text-meta text-ink-soft">{g.c}</span>
+            </div>
+            <h3 class="mt-4 text-h3 text-ink">{g.t}</h3>
+            <p class="mt-3 text-[14px] leading-[1.8] text-ink-soft">{g.d}</p>
+            <span class="mt-5 inline-block text-[14px] font-semibold text-brand hover:text-brand-deep">去看问答 →</span>
+          </a>
+        ))}
+      </div>
+
+      <p class="mt-6 max-w-[720px] text-meta text-ink-soft">
+        以上为大众科普，不构成医疗建议，也不代表对本站任何产品的功效宣称；具体内容以「常见问题」页正文与产品标签为准。
+      </p>
+    </div>
+  </section>
+
+  <!-- 合规声明 -->
+  <section class="bg-canvas">
+    <div class="container-x py-10 text-meta leading-[1.9] text-ink-soft">
+      <p class="mt-2">本栏目内容为大众科普，不构成医疗建议；如有身体不适请及时就医。</p>
+    </div>
+  </section>
+</BaseLayout>

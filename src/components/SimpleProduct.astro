@@ -1,0 +1,326 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContentPlanningSlot from './ContentPlanningSlot.astro';
+import { BRAND, titleSuffix } from '../consts';
+
+interface Props {
+  slug: string;
+  name: string;
+  en: string;
+  series: string;
+  img: string;
+  alt: string;
+  intro: string;
+  facts?: { k: string; v: string }[];
+  extraImage?: { src: string; alt: string; caption: string };
+  /** 一段客观、可核验的产品描述（原料 / 定位 / 产品形态），来源：产品手册或产品资料 */
+  story?: string;
+  /** 道地选材 / 原料构成；只写原料名与客观分类，不写功效 */
+  selection?: { k: string; v: string }[];
+  /** 风味与口感：只作感官描述 */
+  flavor?: string;
+  /** 原料与工艺要点：只写"里面有什么、怎么做的" */
+  craft?: string[];
+  /** 饮用场景：搭配与使用方式，零功效表述 */
+  serving?: { scene: string; detail: string }[];
+  /** 补充说明（名称边界、资料来源等） */
+  notes?: string;
+  /** 营养成分表：按产品标签逐项转录，{ 项目, 每100克含量, NRV% }。有值时页面渲染真文字表格，且占位区不再说「营养成分表待补」 */
+  nutrition?: { k: string; v: string; nrv?: string }[];
+  /** 营养成分表脚注（如标签上的提示语） */
+  nutritionNote?: string;
+  /** 营养成分表来源说明 */
+  nutritionSource?: string;
+  /** 资料未齐时显示「待补位置」占位区；资料补齐后传 pending={false} 隐藏整段 */
+  pending?: boolean;
+}
+
+const {
+  slug, name, en, series, img, alt, intro, facts = [], extraImage,
+  story, selection = [], flavor, craft = [], serving = [], notes,
+  nutrition, nutritionNote, nutritionSource, pending = true,
+} = Astro.props;
+
+const hasNutrition = !!nutrition?.length;
+const descText = story ? `${intro} ${story}` : intro;
+const title = `${name}｜${titleSuffix}`;
+const description = `${name}：${descText} 金俐奇旗下${series}，普通食品，不宣称保健功能。`;
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name,
+    description: descText,
+    url: `${BRAND.siteUrl}/products/${slug}`,
+    image: [`${BRAND.siteUrl}${img}`],
+    brand: { '@type': 'Brand', name: BRAND.nameFull },
+    category: series,
+    additionalProperty: facts.map((f) => ({ '@type': 'PropertyValue', name: f.k, value: f.v })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: BRAND.siteUrl },
+      { '@type': 'ListItem', position: 2, name: '产品中心', item: `${BRAND.siteUrl}/products` },
+      { '@type': 'ListItem', position: 3, name, item: `${BRAND.siteUrl}/products/${slug}` },
+    ],
+  },
+];
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <section class="bg-canvas">
+    <div class="container-x grid items-center gap-12 py-16 lg:grid-cols-[1.1fr_1fr] lg:py-24">
+      <div>
+        <nav aria-label="面包屑" class="text-[13px] text-ink-soft">
+          <a href="/" class="hover:text-brand">首页</a>
+          <span class="mx-2 text-line">/</span>
+          <a href="/products" class="hover:text-brand">产品中心</a>
+          <span class="mx-2 text-line">/</span>
+          <span class="text-ink">{name}</span>
+        </nav>
+
+        <span class="eyebrow mt-8">{series}</span>
+        <h1 class="mt-5 text-display text-ink">{name}</h1>
+        <div class="mt-3 text-[12px] font-bold tracking-[0.14em] text-ink-soft">{en.toUpperCase()}</div>
+        <p class="mt-6 max-w-[520px] text-lead text-ink-soft">{intro}</p>
+
+        {extraImage && (
+          <figure class="mt-8 max-w-[520px]">
+            <img
+              src={extraImage.src}
+              alt={extraImage.alt}
+              width="1872"
+              height="958"
+              loading="lazy"
+              class="h-auto w-full rounded-2xl"
+            />
+            <figcaption class="mt-3 text-meta text-ink-soft">{extraImage.caption}</figcaption>
+          </figure>
+        )}
+
+        {facts.length > 0 && (
+          <dl class="mt-8 max-w-[520px] border-t border-line">
+            {facts.map((f) => (
+              <div class="flex items-baseline justify-between gap-6 border-b border-line py-3.5">
+                <dt class="shrink-0 text-[13px] text-ink-soft">{f.k}</dt>
+                <dd class="text-right text-[14px] font-semibold text-ink">{f.v}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+
+        <div class="mt-9 flex flex-wrap gap-3.5">
+          <a href="/products" class="btn btn-outline">全部产品</a>
+        </div>
+      </div>
+
+      <div class="mx-auto w-full max-w-[440px]">
+        <img src={img} width="800" height="800" alt={alt} loading="eager" fetchpriority="high" class="h-auto w-full" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于这一款：来自产品手册 / 产品资料的客观描述，只写原料、工艺与感官，不写功效 -->
+  {(story || selection.length > 0 || craft.length > 0 || flavor || serving.length > 0) && (
+    <section class="section bg-surface">
+      <div class="container-x">
+        <div class="max-w-[640px]">
+          <span class="eyebrow">ABOUT THIS DRINK</span>
+          <h2 class="mt-5 text-h2 text-ink">关于这一款</h2>
+          {story && <p class="mt-5 text-[15px] leading-[1.9] text-ink-soft">{story}</p>}
+        </div>
+
+        <div class="mt-10 grid gap-10 lg:grid-cols-2 lg:gap-14">
+          <div class="min-w-0">
+            {selection.length > 0 && (
+              <>
+                <h3 class="text-h3 text-ink">原料与道地选材</h3>
+                <dl class="mt-4 border-t border-line">
+                  {selection.map((row) => (
+                    <div class="flex items-baseline justify-between gap-6 border-b border-line py-3.5">
+                      <dt class="shrink-0 text-[13px] text-ink-soft">{row.k}</dt>
+                      <dd class="text-right text-[14px] font-semibold text-ink">{row.v}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </>
+            )}
+            {craft.length > 0 && (
+              <>
+                <h3 class="mt-9 text-h3 text-ink">工艺与形态</h3>
+                <ul class="mt-4 space-y-3">
+                  {craft.map((item) => (
+                    <li class="flex gap-3 text-[14px] leading-[1.8] text-ink-soft">
+                      <span class="mt-[9px] block h-[5px] w-[5px] flex-none bg-brand"></span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
+          <div class="min-w-0">
+            {flavor && (
+              <>
+                <h3 class="text-h3 text-ink">风味与口感</h3>
+                <p class="mt-4 text-[14px] leading-[1.9] text-ink-soft">{flavor}</p>
+              </>
+            )}
+            {serving.length > 0 && (
+              <>
+                <h3 class="mt-9 text-h3 text-ink">怎么喝</h3>
+                <div class="mt-4 grid gap-3 sm:grid-cols-2">
+                  {serving.map((s) => (
+                    <div class="card">
+                      <div class="text-[14px] font-bold text-ink">{s.scene}</div>
+                      <div class="mt-1.5 text-[13px] leading-[1.7] text-ink-soft">{s.detail}</div>
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+
+        {notes && <p class="mt-8 max-w-[720px] text-meta leading-[1.8] text-ink-soft">{notes}</p>}
+      </div>
+    </section>
+  )}
+
+  <!-- 营养成分表：按产品标签逐项转录的真文字表格，便于查证，也便于搜索引擎与 AI 抓取。仅当页面传入 nutrition 时渲染。 -->
+  {hasNutrition && (
+    <section class="section border-y border-line bg-surface">
+      <div class="container-x">
+        <div class="max-w-[720px]">
+          <span class="eyebrow">NUTRITION FACTS · 营养成分表</span>
+          <h2 class="mt-5 text-h2 text-ink">营养成分表</h2>
+          <p class="mt-4 text-lead text-ink-soft">按产品标签转录，每 100 克(g)计；NRV% 为营养素参考值百分比。</p>
+        </div>
+
+        <div class="mt-10 max-w-[720px] overflow-x-auto">
+          <table class="w-full border-collapse text-left text-[14px]">
+            <thead>
+              <tr class="border-b-2 border-ink">
+                <th scope="col" class="py-3.5 pr-6 font-semibold text-ink">项目</th>
+                <th scope="col" class="py-3.5 pr-6 text-right font-semibold text-ink">每 100 克(g)</th>
+                <th scope="col" class="py-3.5 text-right font-semibold text-ink">NRV%</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(nutrition ?? []).map((row) => (
+                <tr class="border-b border-line">
+                  <th scope="row" class="py-3.5 pr-6 font-normal text-ink-soft">{row.k}</th>
+                  <td class="py-3.5 pr-6 text-right font-semibold text-ink">{row.v}</td>
+                  <td class="py-3.5 text-right text-ink-soft">{row.nrv ?? '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {nutritionNote && <p class="mt-5 text-meta leading-[1.8] text-ink-soft">{nutritionNote}</p>}
+          <p class="mt-5 max-w-[720px] text-meta leading-[1.8] text-ink-soft">
+            {nutritionSource ?? '以上数值以产品实物标签为准。本品为普通食品，不宣称保健功能。'}
+          </p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 产品资料占位区：标签图 / 配料营养成分表 / 检测报告。资料到位后整段替换为真实内容，或传 pending={false} 隐藏。不编造任何配料、数值与报告编号。 -->
+  {pending && (
+    <section class="section border-y border-line bg-surface">
+      <div class="container-x">
+        <div class="max-w-[640px]">
+          <span class="eyebrow">PRODUCT MATERIALS · 资料整理中</span>
+          <h2 class="mt-5 text-h2 text-ink">产品资料<span class="text-brand">待补位置</span></h2>
+          <p class="mt-4 text-lead text-ink-soft">
+            {hasNutrition
+              ? '本页的产品标签实拍、配料表与第三方检测报告尚在整理。营养成分表已按产品标签转录于上方，其余资料到位后逐项替换；在此之前不填写任何未经核实的配料与报告编号。'
+              : '本页的产品标签实拍、配料与营养成分表、第三方检测报告尚在整理。以下为预留位置，资料到位后逐项替换；在此之前不填写任何配料、数值与报告编号。'}
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-5 md:grid-cols-3">
+          <figure class="card card-placeholder min-w-0">
+            <div class="ph-shot"><span>图片待补</span></div>
+            <figcaption class="mt-5">
+              <span class="ph-tag">IMAGE · 待补</span>
+              <h3 class="mt-3 text-h3 text-ink">产品标签实拍图</h3>
+              <p class="mt-3 text-[14px] leading-[1.8] text-ink-soft">
+                包装正面与背面标签照片，用于核对食品名称、配料表与营养成分表。
+              </p>
+              <p class="mt-4 text-meta text-ink-soft">图片文件待补 · 拍摄 / 设计待补</p>
+            </figcaption>
+          </figure>
+
+          <div class="card card-placeholder min-w-0">
+            <span class="ph-tag">TABLE · 待补</span>
+            <h3 class="mt-3 text-h3 text-ink">{hasNutrition ? '配料表与规格信息' : '配料与营养成分表'}</h3>
+            <p class="mt-3 text-[14px] leading-[1.8] text-ink-soft">
+              {hasNutrition
+                ? '营养成分表已按产品标签转录于上方；此处待补的是配料表、规格 / 贮存 / 保质期等标签信息。'
+                : '按产品标签如实转录成真文字表格，便于查证，也便于搜索引擎与 AI 抓取。'}
+            </p>
+            <dl class="mt-5 border-t border-line">
+              {(hasNutrition
+                ? [
+                    { k: '配料表', v: '待补' },
+                    { k: '规格 / 贮存 / 保质期', v: '待补' },
+                  ]
+                : [
+                    { k: '配料表', v: '待补' },
+                    { k: '营养成分表', v: '待补' },
+                    { k: '规格 / 贮存 / 保质期', v: '待补' },
+                  ]
+              ).map((row) => (
+                <div class="flex items-baseline justify-between gap-6 border-b border-line py-3">
+                  <dt class="text-[13px] text-ink-soft">{row.k}</dt>
+                  <dd class="text-[13px] font-semibold text-ink-soft">{row.v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div class="card card-placeholder min-w-0">
+            <span class="ph-tag">REPORT · 待补</span>
+            <h3 class="mt-3 text-h3 text-ink">第三方检测报告</h3>
+            <p class="mt-3 text-[14px] leading-[1.8] text-ink-soft">
+              报告原件到位后，在此列出报告编号、签发机构、签发日期与 PDF 全文，可按编号核验。
+            </p>
+            <div class="mt-5 text-meta text-ink-soft">
+              <p>报告编号待补 · 签发机构待补</p>
+              <p class="mt-1.5">签发日期待补 · PDF 待补</p>
+            </div>
+            <p class="mt-5 text-meta text-ink-soft">暂不以「合格 / 更优」等结论代替报告本身。</p>
+          </div>
+        </div>
+
+        <p class="mt-6 max-w-[720px] text-meta text-ink-soft">
+          完整配料、营养成分、规格与检测结论以产品实物标签及检测机构出具的原件为准；需要了解资料整理进度可
+          <a href="/contact" class="font-semibold text-brand hover:text-brand-deep">联系我们</a>。
+        </p>
+      </div>
+    </section>
+  )}
+
+  <ContentPlanningSlot
+    title={`${name}的真实饮用场景图`}
+    description="补充产品实际使用场景和图片说明；只描述搭配、规格与使用方式，不写未经证实的健康功效。"
+    asset="产品饮用场景图"
+  />
+  <ContentPlanningSlot
+    title={hasNutrition ? `${name}的关键实测数据` : `${name}的标签与关键实测数据`}
+    description={hasNutrition
+      ? '营养成分表已按产品标签转录；待补对应批次检测报告的关键实测值、报告编号与样品规格，标签标示值与第三方实测值分开呈现。'
+      : '从产品标签及对应批次检测报告补齐营养表、关键检测值、报告编号和样品规格；标签标示值与第三方实测值分开呈现。'}
+    asset="营养标签 / 检测数据"
+  />
+
+  <section class="bg-canvas">
+    <div class="container-x py-10 text-meta leading-[1.9] text-ink-soft">
+      <p class="mt-2">具体配料、营养成分、规格与饮用方式以产品实物标签为准。</p>
+    </div>
+  </section>
+</BaseLayout>
