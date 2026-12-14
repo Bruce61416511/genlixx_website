@@ -1,11 +1,11 @@
 ---
 // 品牌与工厂页（/about）
-// 品牌半边内容来源：知识库/产品清单/金俐奇品牌介绍手册1209.pptx 的 01「关于金俐奇」（P4–P7）
+// 品牌半边内容来源：知识库/产品清单/金俐奇品牌介绍手册1209-2.pptx 的 01「关于金俐奇」（P4–P7）与 02「技术」（P9–P10）
 //   工厂半边内容来源：材料拆分/03-信任背书/{供应链与工厂,专利}.md
 // 合规红线：普通食品、零功效宣称。手册中涉及吸收率与营养结果的表述一律软化；
 //   「破壁 / 大分子拆解为小分子」保留作纯工艺描述（用户 2026-12-10 拍板）。
 //   生产/车间/认证主语一律写「合作方 / 生产方」，不写「我们自建」；资质未核实前只留占位。
-// 决策记录：定位语用官网无「补充」版；愿景沿用官网克制版；鹭鸟 IP 卡片保留；领导布局图不作约束（用户拍板）。
+// 决策记录：2026-12-14 用户拍板「以新手册为准」，品牌/技术/文案口径对齐 1209-2；使命愿景按手册 P7；鹭鸟 IP 卡片保留；领导布局图不作约束。
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContentPlanningSlot from '../components/ContentPlanningSlot.astro';
 import { BRAND, titleSuffix } from '../consts';
@@ -14,10 +14,10 @@ const title = `品牌与工厂｜${titleSuffix}`;
 const description =
   '金俐奇（GENLIXX）品牌简介、品牌故事、品牌主张与价值观，以及透明供应链：谁定义配方、谁研发菌种、谁生产、谁检测，全部写清楚。产品为普通食品，不宣称保健功能。';
 
-// 使命愿景（克制版，官网口径；不采用手册「全球领先…精准功能营养创新平台」）
+// 使命愿景（手册 1209-2 P7；用户 2026-12-14 拍板「以新手册为准」，愿景不再用官网克制版）
 const miVee = {
   mission: '释放微观力量，滋养健康生命',
-  vision: '成为天然产物生物发酵领域的长期主义者',
+  vision: '成为全球领先的天然生物转化与精准功能营养创新平台',
 };
 const values = [
   { k: '敬畏自然', v: '汇集地理标志农产品，尊重每一份原料的本味。' },
@@ -26,21 +26,21 @@ const values = [
   { k: '开放共生', v: '与合作方、检测机构和用户长期同行。' },
 ];
 
-// 品牌简介（手册 P4–P5；已按合规红线软化表述，保留工艺描述）
+// 品牌简介（手册 1209-2 P4–P5；已按合规红线软化表述，保留工艺描述）
+// 2026-12-14 用户给定分段：首句单独成段作「一句话认识金俐奇」，其后 2+3、4+5 各一段；
+//   段内由容器宽度自然折行，不再出现「一句一空行」与短句被迫折行的碎感。
 const intro = [
-  '金俐奇是一家以天然原料与生物转化技术驱动的精准营养食品品牌。',
-  '我们相信，好的营养不需要繁复叠加——它来自天然原料本身，也来自对待原料的加工方式。',
-  '围绕这一信念，金俐奇建立了以益生菌发酵与定向提取为核心的生物转化工艺体系：发酵，让植物细胞壁如大门般打开、原料中的大分子拆解为小分子；提取，让成分被定向抓取汇集。',
-  '从果蔬原浆发酵饮、发酵豆奶（豆乳）饮料，到药食同源发酵饮与片剂等不同剂型——金俐奇不局限于单一剂型与单一工艺，为不同场景提供可选择的精准营养方案。',
-  '我们不堆叠无用的成分，也不制造焦虑。金俐奇用干净的配料表和生物转化工艺，把营养的选择权交还给消费者。',
+  '金俐奇是一家以益生菌发酵天然植物为技术驱动的精准营养补充食品品牌。',
+  '我们相信，好的营养来自天然植物本身，更关键的是对待植物的加工与发酵方式。围绕这一信念，金俐奇建立了以益生菌发酵为核心的生物转化工艺体系：发酵，让植物细胞壁打开、植物中的营养物质由大分子拆解为小分子。',
+  '从果蔬原浆发酵饮、发酵豆奶（豆乳）饮料，到药食同源发酵饮——金俐奇围绕不同人群、不同场景，提供可选择的精准营养方案。我们不堆叠无用的成分，也不制造焦虑。金俐奇用干净的配料表和生物转化工艺，把营养的选择权交还给消费者。',
 ];
-const keywords = ['天然原料', '生物转化', '精准营养', '清洁标签'];
+const keywords = ['天然植物', '生物转化', '精准营养', '清洁标签'];
 
-// 品牌故事四段式（手册 P6；主语与吸收率表述已软化，工艺描述保留）
+// 品牌故事四段式（手册 1209-2 P6；主语与吸收率表述已软化，工艺描述保留）
 const story = [
   {
     k: '起点 ｜ 营养被锁住了',
-    v: '依托合作方二十余年的益生菌研发经验与千余种菌种的筛选积淀，我们把注意力放在原料本身：天然原料的成分很丰富，其中相当一部分存在于细胞壁与纤维结构之中。',
+    v: '依托合作方二十余年的益生菌研发经验与千余种菌种的筛选积淀，我们把注意力放在原料本身：天然植物的成分很丰富，其中相当一部分存在于细胞壁与纤维结构之中。',
   },
   {
     k: '转折 ｜ 发酵是自然的解锁机制',
@@ -52,7 +52,7 @@ const story = [
   },
   {
     k: '未来 ｜ 从饮品到营养',
-    v: '从果蔬原浆发酵饮、发酵豆奶（豆乳）饮料，到药食同源发酵饮与片剂。标准只有一个：让天然原料以更多形态进入产品。',
+    v: '从果蔬原浆发酵饮、发酵豆奶（豆乳）饮料，到药食同源发酵饮。标准只有一个：让天然植物以更多形态进入产品。',
   },
 ];
 
@@ -68,37 +68,27 @@ const roles = [
 const steps = [
   '原料筛选（地理标志农产品）',
   '菌种定制（合作方菌种库）',
-  '24 小时恒温发酵',
+  '益生菌充分发酵',
   '杀菌灌装（10 万级净化车间）',
   '批次第三方检测（SGS / 华测）',
   '常温仓储 → 发货',
 ];
 
-// 技术平台（手册 02「技术」P9–P11）：生物转化 = 益生菌发酵 + 定向提取
+// 技术平台（手册 1209-2 02「技术」P9–P10）：生物转化只有益生菌发酵一条技术路径
 // 已软化：按合规红线处理吸收率与营养结果表述；「自研菌种库」改「合作方菌种库」；
 //         代表产品改现售口径（无「系列」）；「破壁 / 大分子拆解为小分子」按用户拍板保留作纯工艺描述。
 const techIntro =
-  '以生物介质为工具，按原料特性选择加工方式，让天然原料以不同形态进入产品。金俐奇围绕两条技术路径组织产品：益生菌发酵与定向提取。';
+  '以生物介质为工具，按天然植物的特性选择加工方式。金俐奇围绕益生菌发酵这一技术路径组织产品：定制菌种定向发酵，打破细胞壁，让植物中的营养成分以不同形态进入产品。';
 const techPaths = [
   {
-    k: '技术一 ｜ 益生菌发酵',
+    k: '技术路径 ｜ 益生菌发酵',
     items: [
       '合作方菌种库 —— 依托合作方千余种益生菌研发积淀，按原料特性定向筛选与配伍',
-      '24 小时全发酵 —— 让发酵充分完成，而非中途终止',
       '破壁与拆解 —— 植物细胞壁打开，大分子拆解为小分子',
-      '发酵过程中也会产生新的成分',
+      '发酵过程中同时产生 B 族维生素、有机酸等成分',
     ],
-    spec: '工艺特征：24H 全发酵 ｜ 全果原浆发酵 ｜ 保留膳食纤维 ｜ 常温长保',
+    spec: '工艺特征：原果原浆发酵 ｜ 保留膳食纤维 ｜ 常温长保 ｜ 不添加其他成分',
     products: '代表产品：果蔬发酵饮、发酵豆奶（豆乳）饮料、药食同源发酵饮',
-  },
-  {
-    k: '技术二 ｜ 定向提取',
-    items: [
-      '以食品级提取工艺，定向抓取并汇集天然活性成分',
-      '与发酵工艺互补，覆盖不适合发酵的原料类型',
-    ],
-    spec: '代表原料 ｜ 壳寡糖：以壳聚糖为原料，经提取、过滤、喷雾干燥制成',
-    products: '',
   },
 ];
 
@@ -118,8 +108,8 @@ const schema = {
   <!-- 页面主标题：首屏板块删除后补回语义 H1，视觉隐藏，不影响版面 -->
   <h1 class="sr-only">品牌与工厂｜金俐奇 GENLIXX</h1>
 
-  <!-- 2 品牌简介：手册 P4–P5（一句话认识金俐奇 + 品牌介绍 + 关键词） -->
-  <section class="section bg-surface">
+  <!-- 2 品牌简介：手册 P4–P5（一句话认识金俐奇 + 品牌介绍 + 关键词）；亮蓝底强调区 -->
+  <section class="section intro-hero">
     <div class="container-x">
       <span class="eyebrow">BRAND INTRO</span>
       <h2 class="mt-6 text-h2 text-ink">品牌简介</h2>
@@ -130,7 +120,7 @@ const schema = {
       </div>
       <div class="mt-10 flex flex-wrap gap-2.5">
         {keywords.map((k) => (
-          <span class="rounded-pill border border-line bg-canvas px-4 py-2 text-[14px] font-semibold text-ink">{k}</span>
+          <span class="intro-chip rounded-pill px-4 py-2 text-[14px] font-semibold">{k}</span>
         ))}
       </div>
     </div>
@@ -161,7 +151,7 @@ const schema = {
               loading="lazy"
               decoding="async"
             />
-            <figcaption class="mt-3 text-meta text-ink-soft">天然转化，精准营养 / NATURAL RAW MATERIALS · BIOLOGICAL TRANSFORMATION · PRECISION NUTRITION</figcaption>
+            <figcaption class="mt-3 text-meta text-ink-soft">天然植物发酵，精准营养补充 / NATURAL RAW MATERIALS · BIOLOGICAL TRANSFORMATION · PRECISION NUTRITION</figcaption>
           </figure>
           <div class="card mt-6">
             <div class="text-meta font-bold tracking-[0.08em] text-brand">品牌 IP · 一只戴皇冠的鹭鸟</div>
@@ -182,9 +172,9 @@ const schema = {
 
       <div class="mt-10 border-l-2 border-white/25 pl-6">
         <div class="text-meta font-bold tracking-[0.14em] text-white/55">SLOGAN</div>
-        <p class="mt-3 text-[20px] font-bold leading-[1.6] text-white">天然转化，精准营养</p>
+        <p class="mt-3 text-[20px] font-bold leading-[1.6] text-white">天然植物发酵，精准营养补充</p>
         <p class="mt-2 text-[13px] tracking-[0.04em] text-white/60">NATURAL RAW MATERIALS · BIOLOGICAL TRANSFORMATION · PRECISION NUTRITION</p>
-        <p class="mt-3 text-[14px] leading-[1.8] text-white/70">定位语：专注天然原料与生物转化技术的精准营养食品品牌</p>
+        <p class="mt-3 text-[14px] leading-[1.8] text-white/70">定位语：专注天然植物与生物转化技术的精准营养补充食品品牌</p>
       </div>
 
       <div class="mt-12 grid gap-8 md:grid-cols-2">
@@ -208,14 +198,14 @@ const schema = {
     </div>
   </section>
 
-  <!-- 技术平台：手册 02「技术」P9–P11（生物转化 = 益生菌发酵 + 定向提取） -->
+  <!-- 技术平台：手册 1209-2 02「技术」P9–P10（生物转化 = 益生菌发酵一条路径） -->
   <section class="section bg-canvas">
     <div class="container-x">
       <span class="eyebrow">TECHNOLOGY PLATFORM</span>
       <h2 class="mt-6 text-h2 text-ink">技术平台 ｜ 生物转化</h2>
       <p class="prose-x mt-6 max-w-[860px]">{techIntro}</p>
 
-      <div class="mt-12 grid gap-6 lg:grid-cols-2">
+      <div class="mt-12 grid gap-6">
         {techPaths.map((p) => (
           <article class="card min-w-0">
             <h3 class="text-[19px] font-bold text-ink">{p.k}</h3>

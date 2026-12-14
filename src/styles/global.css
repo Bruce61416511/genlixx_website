@@ -11,7 +11,7 @@
   --color-deep-panel: #0071CE; /* 产品陈列主色块（与顶栏主色同值，独立命名：.is-deep 会覆盖 brand-deep） */
   --color-brand-100:  #338DD8; /* 装饰：仅图形内部 */
   --color-brand-400:  #CCE3F5; /* 标签底 / 表格斑马 */
-  --color-brand-450:  #D9EAF7; /* 产品陈列浅色块（需在白底上分出边界，比 500 深一档） */
+  --color-brand-450:  #D9ECF8; /* 产品陈列浅色块（与 /about 品牌简介淡蓝同色） */
   --color-brand-500:  #E5F1FA; /* 工具区洗色 / 图标座 */
 
   /* 表面与画布 */
@@ -204,21 +204,54 @@
     color: var(--color-brand-deep);
     border-color: var(--color-brand-deep);
   }
-  .btn-on-deep {
-    background: #fff;
-    color: var(--color-brand);
-  }
-  .btn-on-deep:hover {
-    background: var(--color-brand-500);
-  }
-  .btn-outline-on-deep {
-    background: transparent;
+  /* 顶栏按钮：亮蓝实心小胶囊、白字（2026-12-14 用户指定，替代深墨胶囊） */
+  .btn-nav {
+    background: var(--color-brand);
     color: #fff;
-    border: 1.5px solid rgba(255, 255, 255, .5);
+    min-height: 34px;
+    padding: 8px 20px;
+    font-size: 13px;
   }
-  .btn-outline-on-deep:hover {
-    border-color: #fff;
-    background: rgba(255, 255, 255, .1);
+  .btn-nav:hover {
+    background: var(--color-brand-deep);
+  }
+  /* 移动面板本身是亮蓝底，按钮改用深一档蓝以保住胶囊边界，文字仍为白 */
+  #mobile-nav .btn-nav {
+    background: var(--color-brand-deep);
+    color: #fff;
+  }
+  #mobile-nav .btn-nav:hover {
+    background: var(--color-deep);
+  }
+
+  /* 顶栏宽度（星巴克式收边）：左右留白 V3（2026-12-14 用户拍板）
+     两侧各 60px → calc(100% - 120px)，1920 视口下 1800px；超过 1800px 后不再拉伸。
+     logo 贴最左、导航链接与按钮贴最右（A 版）。亮蓝品牌主张条已移除，此宽度仅用于顶栏。 */
+  .bar-x {
+    width: calc(100% - 120px);
+    max-width: 1800px;
+    margin-inline: auto;
+    padding-inline: 0;
+  }
+
+  /* 顶栏（星巴克风）：白底细导航，替代原亮蓝通栏 */
+  .site-header {
+    background: #fff;
+    border-bottom: 1px solid var(--color-line);
+  }
+  /* 导航文字：亮蓝（2026-12-14 用户指定），hover/当前页用深一档蓝作区分 */
+  .site-nav-link {
+    color: var(--color-brand);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .04em;
+  }
+  .site-nav-link:hover,
+  .site-nav-link.is-active {
+    color: var(--color-brand-deep);
+  }
+  .site-nav-link.is-active {
+    font-weight: 700;
   }
 
   /* 卡片：12px + 耳语阴影，无描边，hover 抬升 */
@@ -312,10 +345,19 @@
   .section {
     padding-block: 80px;
   }
+  /* 中等屏：色条收边减小，保证导航不挤 */
+  .bar-x {
+    width: calc(100% - 48px);
+  }
 }
 
 @media (max-width: 820px) {
   .container-x {
+    padding-inline: 20px;
+  }
+  /* 手机端：色条与顶栏回到全宽，仅留常规内边距 */
+  .bar-x {
+    width: 100%;
     padding-inline: 20px;
   }
   .section {
@@ -406,7 +448,55 @@
   box-shadow: none;
 }
 
-/* Hero 品牌图真文字覆盖层：坐标按原图 1920×1080 换算成百分比，随图等比缩放 */
+/* 首屏主视觉（2026-12-14 用户拍板）：主视觉已由豆包左右延展为 2560×864
+   （与 3200×1080 同比例 2.963:1，中间是原 1920×1080 画面缩到 0.8 倍）。
+   frame 按容器高度铺满并居中，两侧多出的纯背景被裁掉，主体完整、无空隙、无需填色。
+   容器高 = 视口高 − 吸顶导航 73px；文字层与 frame 同尺寸，字号用 cqw 随图等比。 */
+.hero-brand {
+  position: relative;
+  height: calc(100vh - 73px);
+  height: calc(100svh - 73px);
+  overflow: hidden;
+}
+.hero-brand-frame {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  height: 100%;
+  width: auto;
+  aspect-ratio: 2560 / 864;
+  container-type: inline-size;
+}
+.hero-brand-frame > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 产品全家福（2026-12-14 用户指定换成豆包扩背景图并「铺到底」）：
+   同样 2560×864 / 2.963:1，按可用高度整屏铺满、居中，左右只裁掉扩出的浅色水波背景，
+   不裁主体；容器高与首屏一致 = 视口高 − 吸顶导航 73px。 */
+.family-hero {
+  position: relative;
+  height: calc(100vh - 73px);
+  height: calc(100svh - 73px);
+  overflow: hidden;
+  background: #dde2f0;
+}
+.family-hero > img {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  height: 100%;
+  width: auto;
+  max-width: none;
+}
+
+/* Hero 叠字只保留现行 Slogan；布局选 V5（2026-12-14 用户拍板）：
+   右上角右对齐（右边缘固定在容器 95% 处）、加大字号、拉开字距。
+   copy 位于 hero 容器层而非 frame 内，right 直接以视口为准，各分辨率都稳定。 */
 .hero-brand-copy {
   position: absolute;
   inset: 0;
@@ -414,52 +504,61 @@
 }
 .hero-brand-title {
   position: absolute;
-  left: 59.1%;
-  top: 3.9%;
+  right: 5%;
+  top: 6%;
   margin: 0;
   color: #fff;
-  font-size: 3.05vw;
+  font-size: clamp(30px, 3.34vw, 64px);
   font-weight: 400;
   line-height: 1.1;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.14em;
   white-space: nowrap;
 }
-.hero-brand-en {
-  position: absolute;
-  left: 59.1%;
-  top: 13.6%;
-  margin: 0;
-  color: rgba(255, 255, 255, 0.82);
-  /* 长英文单行不换行：字号按右侧可用宽度反推，整句约 44em，0.85vw 可完整容纳 */
-  font-size: 0.85vw;
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-}
-.hero-brand-body {
-  position: absolute;
-  left: 59.1%;
-  /* 与上方英文单行之间留两行空白（英文底部约 8.84vw + 2×正文行高 1.67vw ≈ 12.18vw ≈ 21.6% 图高） */
-  top: 21.6%;
-  width: 29.5%;
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 0.88vw;
-  font-weight: 400;
-  line-height: 1.9;
-  letter-spacing: 0.01em;
-}
-/* 两段品牌介绍之间不留空行，连续排版 */
-.hero-brand-body p {
-  margin: 0;
-}
-.hero-brand-body p:last-child {
-  margin-bottom: 0;
-}
+/* 窄屏：frame 恢复按宽度等比完整显示，Slogan 改为静态可读排版跟在图下方。 */
 @media (max-width: 820px) {
-  .hero-brand-title { font-size: 3.4vw; }
-  .hero-brand-en { font-size: 0.9vw; }
-  .hero-brand-body { font-size: 1.05vw; line-height: 1.7; }
+  .hero-brand {
+    height: auto;
+    overflow: visible;
+  }
+  .hero-brand-frame {
+    position: static;
+    transform: none;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    container-type: normal;
+  }
+  .hero-brand-frame > img {
+    width: 100%;
+    height: auto;
+  }
+  .hero-brand-copy {
+    position: static;
+    padding: 22px 24px 28px;
+    background: var(--color-deep);
+  }
+  .hero-brand-title {
+    position: static;
+    left: auto;
+    top: auto;
+    width: auto;
+    transform: none;
+    font-size: 22px;
+    letter-spacing: 0.04em;
+    white-space: normal;
+  }
+  /* 窄屏：产品全家福恢复按宽度完整显示，避免 2.963:1 横图被压得过小 */
+  .family-hero {
+    height: auto;
+    overflow: visible;
+  }
+  .family-hero > img {
+    position: static;
+    transform: none;
+    display: block;
+    width: 100%;
+    height: auto;
+  }
 }
 
 /* ==========================================================================
@@ -486,6 +585,16 @@
 .category-row + .category-row {
   margin-top: 12px;
 }
+/* 品牌简介强调区：淡蓝底，文字沿用全站默认深色（不反白） */
+.intro-hero {
+  background: #D9ECF8;
+}
+.intro-chip {
+  border: 1px solid var(--color-line);
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
 /* 深蓝档：覆盖语义变量，文字自动反白 */
 .category-row.is-deep {
   --color-ink: #ffffff;
@@ -508,10 +617,6 @@
   .category-row.is-flip > .category-row-media {
     order: 2;
   }
-  /* 双图卡片左右并排时放宽图片区，避免单张图过小 */
-  .category-row.is-duo > .category-row-media {
-    max-width: 440px;
-  }
 }
 .category-row-media {
   width: 100%;
@@ -530,15 +635,20 @@
   height: auto;
   border-radius: var(--radius-card);
 }
-/* 双图卡片：桌面左右并排（避免上下叠放把色带撑高）；移动端仍上下叠放，保证小屏可读 */
+/* 双图卡片：全断点左右并排（含手机端），避免上下叠放把色带撑高 */
 .category-shot-stack {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
   gap: 10px;
 }
+/* 窄屏让双图行图片区占满整行，两张才够宽；桌面放宽到 440px */
+.category-row.is-duo > .category-row-media {
+  max-width: 100%;
+}
 @media (min-width: 1024px) {
-  .category-shot-stack {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: center;
+  .category-row.is-duo > .category-row-media {
+    max-width: 440px;
   }
 }
 .category-row-body {
@@ -605,12 +715,55 @@
   color: var(--color-ink);
 }
 
+/* 页脚：亮蓝底（替换原深墨，白字体系沿用） */
+.site-footer {
+  background: #0071CE;
+}
+
 /* 产品目录卡片图位：浅灰预留位，后续替换正式产品图 */
 .card-img {
   position: relative;
   aspect-ratio: 1 / 1;
   background: var(--color-brand-500);
   overflow: hidden;
+}
+
+/* 产品中心极简电商网格：浅灰图 + 细分隔线 + 名称/系列 + 彩色小标签 */
+.mini-card .card-img {
+  background: #F2F3F5;
+}
+.mini-rule {
+  margin-top: 14px;
+  border-top: 1px solid var(--color-line);
+  padding-top: 11px;
+}
+.mini-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.mini-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-ink);
+  line-height: 1.4;
+}
+.mini-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.mini-tag {
+  font-size: 10px;
+  line-height: 1;
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.mini-tag-soft {
+  background: #FBE9EC;
+  color: #B5475F;
 }
 
 /* 预留位角标：统一标注「图片待补」，正式产品图替换后连同本样式删除 */

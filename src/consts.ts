@@ -5,11 +5,11 @@ export const BRAND = {
   nameFull: '金俐奇（GENLIXX）',
   company: '杭州冠菌科技有限公司',
   // 统一品牌描述句 —— 官网 title、meta、llms.txt、各平台简介都用这一句
-  // 2026-12-10 对齐新口径：定位语统一为「专注天然原料与生物转化技术的精准营养食品品牌」，不再使用旧定位语
+  // 2026-12-14 对齐《金俐奇品牌介绍手册1209-2》：定位语统一为「专注天然植物与生物转化技术的精准营养补充食品品牌」
   description:
-    '金俐奇（GENLIXX）是杭州冠菌科技有限公司旗下专注天然原料与生物转化技术的精准营养食品品牌，产品涵盖益生菌果蔬发酵饮、发酵豆奶（豆乳）饮料与药食同源发酵饮。',
-  // VI Slogan（2026-12-10 用户拍板全站统一为新口径）
-  slogan: '天然转化，精准营养',
+    '金俐奇（GENLIXX）是杭州冠菌科技有限公司旗下专注天然植物与生物转化技术的精准营养补充食品品牌，产品涵盖益生菌果蔬发酵饮、发酵豆奶（豆乳）饮料与药食同源发酵饮。',
+  // Slogan（2026-12-14 用户拍板「以新手册为准」，对齐 1209-2 P7；英文 Slogan 两版一致，不变）
+  slogan: '天然植物发酵，精准营养补充',
   sloganEn: 'NATURAL RAW MATERIALS · BIOLOGICAL TRANSFORMATION · PRECISION NUTRITION',
   siteUrl: 'https://www.genlixx.com',
   // 合规：普通食品，非保健品（GEO 要求全站统一口径）
@@ -29,4 +29,4 @@ export const COLORS = {
   gray: '#5F6B7A',      // 次要文字
 } as const;
 
-export const titleSuffix = '金俐奇 GENLIXX｜精准营养食品品牌';
+export const titleSuffix = '金俐奇 GENLIXX｜精准营养补充食品品牌';

@@ -8,15 +8,22 @@ const description =
 
 // 八款产品卡片（4×2），详情链接指向各产品页。
 const cards = [
-  { name: '胡萝卜后生元饮品', en: 'CARROT POSTBIOTIC DRINK', series: '果蔬发酵', slug: 'carrot', img: '/images/products/carrot.webp', alt: '金俐奇胡萝卜后生元饮品包装' },
-  { name: '蓝莓后生元饮品', en: 'BLUEBERRY POSTBIOTIC DRINK', series: '果蔬发酵', slug: 'blueberry', img: '/images/products/blueberry.webp', alt: '金俐奇蓝莓后生元饮品包装' },
-  { name: '哈佛蔬菜后生元饮品', en: 'HARVARD VEGETABLE POSTBIOTIC DRINK', series: '果蔬发酵', slug: 'harvard', img: '/images/products/harvard.webp', alt: '金俐奇哈佛蔬菜后生元饮品包装' },
-  { name: '人参黄芪后生元气饮', en: 'GINSENG & ASTRAGALUS POSTBIOTIC DRINK', series: '药食同源', slug: 'ginseng-astragalus', img: '/images/categories/herbal-ginseng.webp', alt: '金俐奇人参黄芪后生元气饮礼盒装' },
-  { name: '灵芝酸枣仁后生元晚安饮', en: 'GANODERMA & SPINE DATE SEED POSTBIOTIC DRINK', series: '药食同源', slug: 'lingzhi-jujube', img: '/images/categories/herbal-jujube.webp', alt: '金俐奇灵芝酸枣仁后生元晚安饮礼盒装' },
+  { name: '胡萝卜酵萃', en: 'CARROT POSTBIOTIC DRINK', series: '果蔬发酵', slug: 'carrot', img: '/images/products/carrot.webp', alt: '金俐奇胡萝卜酵萃包装' },
+  { name: '蓝莓酵萃', en: 'BLUEBERRY POSTBIOTIC DRINK', series: '果蔬发酵', slug: 'blueberry', img: '/images/products/blueberry.webp', alt: '金俐奇蓝莓酵萃包装' },
+  { name: '哈佛蔬菜酵萃', en: 'HARVARD VEGETABLE POSTBIOTIC DRINK', series: '果蔬发酵', slug: 'harvard', img: '/images/products/harvard.webp', alt: '金俐奇哈佛蔬菜酵萃包装' },
+  { name: '人参黄芪元气酵萃', en: 'GINSENG & ASTRAGALUS POSTBIOTIC DRINK', series: '药食同源', slug: 'ginseng-astragalus', img: '/images/categories/herbal-ginseng.webp', alt: '金俐奇人参黄芪元气酵萃礼盒装' },
+  { name: '灵芝酸枣仁晚安酵萃', en: 'GANODERMA & SPINE DATE SEED POSTBIOTIC DRINK', series: '药食同源', slug: 'lingzhi-jujube', img: '/images/categories/herbal-jujube.webp', alt: '金俐奇灵芝酸枣仁晚安酵萃礼盒装' },
   { name: '发酵豆奶（豆乳）饮料', en: 'FERMENTED SOY MILK DRINK', series: '发酵豆奶', slug: 'soy-milk', img: '/images/categories/soy-milk.webp', alt: '金俐奇发酵豆奶（豆乳）饮料包装' },
   { name: '雪莲菌发酵物复合莓果饮', en: 'KEFIR FERMENT BERRY DRINK', series: '技术赋能', slug: 'kefir-berry', img: '/images/products/kefir-berry-square.webp', alt: '金俐奇雪莲菌发酵物复合莓果饮礼盒装' },
   { name: '后生元蜜梨石斛饮', en: 'PEAR & DENDROBIUM POSTBIOTIC DRINK', series: '技术赋能', slug: 'pear-dendrobium', img: '/images/categories/tech-pear.webp', alt: '金俐奇后生元蜜梨石斛饮礼盒装' },
 ];
+
+// 按产品线分组渲染：每个产品线单独一行，豆乳仅 1 款故独占一行。
+const seriesOrder = ['果蔬发酵', '药食同源', '发酵豆奶', '技术赋能'];
+const groups = seriesOrder.map((series) => ({
+  series,
+  items: cards.filter((c) => c.series === series),
+}));
 
 // CollectionPage + ItemList：AI 与搜索引擎可读取全部八款产品
 const schema = {
@@ -41,60 +48,36 @@ const schema = {
 ---
 
 <BaseLayout title={title} description={description} schema={schema}>
-  <!-- 首屏 -->
-  <section class="section bg-canvas">
-    <div class="container-x">
-      <span class="eyebrow">OUR DRINKS · 产品中心</span>
-      <h1 class="mt-6 max-w-[880px] text-display text-ink">
-        同一种<span class="text-brand">发酵底气</span>
-      </h1>
-      <figure class="mt-12">
-        <img
-          src="/images/products/veggie-spread.webp"
-          alt="胡萝卜、蓝莓、牛油果、甜菜根、南瓜等新鲜果蔬的俯拍横幅，金俐奇发酵饮品的植物原料"
-          width="1800"
-          height="600"
-          loading="eager"
-          fetchpriority="high"
-          class="h-auto w-full rounded-2xl"
-        />
-        <figcaption class="mt-3 text-meta text-ink-soft">
-          植物基发酵——来自地理标志产地的果蔬与药食同源原料，覆盖金俐奇全线产品（品牌物料图）
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- 八款产品卡片：4×2 -->
+  <!-- 八款产品卡片：按产品线分组，每组单独一行 -->
   <section class="section bg-surface">
-    <div class="container-x">
-      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {cards.map((c) => (
-          <article class="flex flex-col border border-line bg-surface">
-            <div class="card-img">
-              <img
-                src={c.img}
-                width="600"
-                height="600"
-                alt={c.alt}
-                loading="lazy"
-                class="h-full w-full object-contain p-4"
-              />
-            </div>
-            <div class="flex flex-1 flex-col p-5">
-              <span class="text-[11px] font-bold tracking-[0.16em] text-brand">{c.series}</span>
-              <h2 class="mt-2 text-[17px] font-semibold leading-snug text-ink">{c.name}</h2>
-              <div class="mt-1.5 text-[10px] font-bold tracking-[0.1em] text-ink-soft/70">{c.en}</div>
-              <a
-                href={`/products/${c.slug}`}
-                class="btn btn-outline mt-auto w-full self-stretch pt-2.5 pb-2.5 text-center"
-              >
-                查看详情
-              </a>
-            </div>
-          </article>
-        ))}
-      </div>
+    <div class="container-x space-y-12">
+      {groups.map((g) => (
+        <div class="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {g.items.map((c) => (
+            <a href={`/products/${c.slug}`} class="mini-card block">
+              <div class="card-img">
+                <img
+                  src={c.img}
+                  width="600"
+                  height="600"
+                  alt={c.alt}
+                  loading="lazy"
+                  class="h-full w-full object-contain p-6"
+                />
+                <span class="card-img-badge">图片待补</span>
+              </div>
+              <div class="mini-rule"></div>
+              <div class="mini-head">
+                <h2 class="mini-name">{c.name}</h2>
+                <span class="sr-only">{c.en} · 查看详情</span>
+              </div>
+              <div class="mini-tags">
+                <span class="mini-tag mini-tag-soft">{c.series}</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      ))}
     </div>
   </section>
 

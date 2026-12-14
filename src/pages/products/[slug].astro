@@ -17,6 +17,7 @@ const description = `${p.name}：${p.positioning}规格 ${p.spec}，${p.reports.
 ].join('、')}）可核验、可下载。`;
 
 const netWeight = p.spec.split('/')[0];
+const netUnit = p.spec.includes('瓶') ? '每瓶净含量' : '每袋净含量';
 
 // Product + BreadcrumbList：参数走 additionalProperty，不写 offers（官网不做线上交易）
 const schema = [
@@ -63,7 +64,7 @@ const schema = [
 
         <span class="eyebrow mt-8">PRODUCT {String(p.order).padStart(2, '0')} · {p.series}</span>
         <h1 class="mt-5 text-display text-ink">
-          <span class="text-brand">{p.name.replace('后生元饮品', '')}</span>后生元饮品
+          <span class="text-brand">{p.name.replace('酵萃', '')}</span>酵萃
         </h1>
         <div class="mt-3 text-[12px] font-bold tracking-[0.14em] text-ink-soft">
           {p.nameEn.toUpperCase()}
@@ -95,9 +96,9 @@ const schema = [
   <section class="border-y border-line bg-surface">
     <div class="container-x grid grid-cols-2 md:grid-cols-4">
       {[
-        { num: '24H', lbl: '恒温发酵' },
+        { num: '益生菌', lbl: '发酵工艺' },
         { num: String(p.reports.length), unit: '份', lbl: '第三方检测报告' },
-        { num: netWeight, lbl: '每袋净含量 · 7 袋/盒' },
+        { num: netWeight, lbl: netUnit },
         { num: '常温', lbl: '保存 · 无需冷链' },
       ].map((f, i) => (
         <div

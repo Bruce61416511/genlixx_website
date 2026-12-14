@@ -64,17 +64,17 @@ export const PRODUCTS: Product[] = [
   {
     slug: 'carrot',
     order: 1,
-    series: '果蔬后生元饮品系列',
-    name: '胡萝卜后生元饮品',
+    series: '益生菌果蔬发酵饮（杀菌型）',
+    name: '胡萝卜酵萃',
     nameEn: 'Carrot Postbiotic Drink',
-    alt: '金俐奇胡萝卜后生元饮品，100g 袋装，产品包装图',
+    alt: '金俐奇胡萝卜酵萃，60g 瓶装，产品包装图',
     positioning:
       '以胡萝卜为单一发酵基底的植物基后生元饮品，100% 胡萝卜汁发酵，杀菌型灌装、常温即饮。',
-    spec: '100g/袋 × 7 袋/盒',
+    spec: '60g/瓶',
     storage: '常温保存，避免阳光直射；开封后请尽快饮用',
     shelfLife: '以产品标签标注为准',
     process: [
-      '特定益生菌定向发酵，24 小时恒温发酵，100% 胡萝卜汁单一原料发酵，发酵后保留膳食纤维',
+      '特定益生菌定向发酵，100% 胡萝卜汁单一原料发酵，发酵后保留膳食纤维',
       '杀菌型灌装，常温保存，无需冷链',
       '生产环节采用发酵工艺专利（专利号 ZL 2018 1 1018241.3，专利权人：杭州百芮生物科技有限公司）',
     ],
@@ -82,22 +82,20 @@ export const PRODUCTS: Product[] = [
     serving: [
       { scene: '营养早餐', detail: '配酸奶，或者直接单饮' },
       { scene: '佐餐伴侣', detail: '配橙汁、苹果汁都合适' },
-      { scene: '入菜炖煮', detail: '炖番茄牛腩时加一袋，代替部分酱汁' },
-      { scene: '欧包伴侣', detail: '替代沙拉酱，或做意面蘸酱' },
     ],
     servingImage: {
       src: '/images/products/carrot-serving.webp',
-      alt: '金俐奇胡萝卜后生元饮品与酸奶、橙汁、苹果的饮用场景实拍',
+      alt: '金俐奇胡萝卜酵萃与酸奶、橙汁、苹果的饮用场景实拍',
     },
     ingredient: {
       src: '/images/products/carrot-ingredient.webp',
-      alt: '新鲜胡萝卜带水珠特写，金俐奇胡萝卜后生元饮品的发酵基底',
+      alt: '新鲜胡萝卜带水珠特写，金俐奇胡萝卜酵萃的发酵基底',
       caption: '发酵基底：胡萝卜',
     },
     headlineFacts: [
-      { k: '规格', v: '100g/袋 × 7 袋/盒' },
+      { k: '规格', v: '60g/瓶' },
       { k: '总胡萝卜素', v: '2.60×10³ μg/100g', num: true },
-      { k: '热量', v: '约 52 kcal/袋' },
+      { k: '热量', v: '约 53 大卡/100g' },
       { k: '报告编号', v: 'ASH25-0078073-02A1 · SGS 上海' },
     ],
     nutrition: {
@@ -155,39 +153,38 @@ export const PRODUCTS: Product[] = [
   {
     slug: 'blueberry',
     order: 2,
-    series: '果蔬后生元饮品系列',
-    name: '蓝莓后生元饮品',
+    series: '益生菌果蔬发酵饮（杀菌型）',
+    name: '蓝莓酵萃',
     nameEn: 'Blueberry Postbiotic Drink',
-    alt: '金俐奇蓝莓后生元饮品，100g 袋装，产品包装图',
+    alt: '金俐奇蓝莓酵萃，60g 瓶装，产品包装图',
     positioning:
       '以蓝莓全果原浆为发酵基底的植物基后生元饮品，全果原浆发酵，保留果肉与膳食纤维。',
-    spec: '100g/袋 × 7 袋/盒',
+    spec: '60g/瓶',
     storage: '常温保存，避免阳光直射；开封后请尽快饮用',
     shelfLife: '以产品标签标注为准',
     process: [
-      '特定益生菌定向发酵，24 小时恒温发酵，全果原浆发酵（保留蓝莓籽与果肉），发酵后保留膳食纤维',
+      '特定益生菌定向发酵，全果原浆发酵（保留蓝莓籽与果肉），发酵后保留膳食纤维',
       '杀菌型灌装，常温保存，无需冷链',
       '生产环节采用发酵工艺专利（专利号 ZL 2018 1 1018241.3，专利权人：杭州百芮生物科技有限公司）',
     ],
-    flavor:
-      '不做澄清过滤，可以喝到蓝莓籽与果肉的口感，风味完整。按品牌手册口径，一袋的原料投入约相当于 110 颗蓝莓。',
+    flavor: '不做澄清过滤，可以喝到蓝莓籽与果肉的口感，风味完整。',
     serving: [
       { scene: '营养早餐', detail: '配酸奶，风味更佳' },
       { scene: '佐餐气泡饮', detail: '兑入气泡水，自制气泡果饮' },
     ],
     servingImage: {
       src: '/images/products/blueberry-serving.webp',
-      alt: '金俐奇蓝莓后生元饮品与酸奶、面包、气泡水的饮用场景实拍',
+      alt: '金俐奇蓝莓酵萃与酸奶、面包、气泡水的饮用场景实拍',
     },
     ingredient: {
       src: '/images/products/blueberry-ingredient.webp',
-      alt: '新鲜蓝莓特写，金俐奇蓝莓后生元饮品的发酵基底',
+      alt: '新鲜蓝莓特写，金俐奇蓝莓酵萃的发酵基底',
       caption: '发酵基底：蓝莓全果原浆',
     },
     headlineFacts: [
-      { k: '规格', v: '100g/袋 × 7 袋/盒' },
+      { k: '规格', v: '60g/瓶' },
       { k: '花青素总和', v: '161 mg/kg', num: true },
-      { k: '热量', v: '约 59 kcal/袋' },
+      { k: '热量', v: '约 60 大卡/100g' },
       { k: '报告编号', v: 'QDF25-0080278-01A1 · SGS 青岛' },
     ],
     nutrition: {
@@ -242,37 +239,38 @@ export const PRODUCTS: Product[] = [
   {
     slug: 'harvard',
     order: 3,
-    series: '果蔬后生元饮品系列',
-    name: '哈佛蔬菜后生元饮品',
+    series: '益生菌果蔬发酵饮（杀菌型）',
+    name: '哈佛蔬菜酵萃',
     nameEn: 'Harvard Vegetable Postbiotic Drink',
-    alt: '金俐奇哈佛蔬菜后生元饮品，100g 袋装，产品包装图',
+    alt: '金俐奇哈佛蔬菜酵萃，100g 袋装，产品包装图',
     positioning: '以多种蔬菜汁为发酵基底的植物基后生元饮品，配方思路参考公开的蔬菜汤配比。',
-    spec: '100g/袋 × 7 袋/盒',
+    spec: '100g/袋',
     storage: '常温保存，避免阳光直射；开封后请尽快饮用',
     shelfLife: '以产品标签标注为准',
     process: [
-      '特定益生菌定向发酵，24 小时恒温发酵，多种蔬菜汁复合发酵，发酵后保留膳食纤维',
+      '特定益生菌定向发酵，多种蔬菜汁复合发酵，发酵后保留膳食纤维',
       '杀菌型灌装，常温保存，无需冷链',
       '生产环节采用发酵工艺专利（专利号 ZL 2018 1 1018241.3，专利权人：杭州百芮生物科技有限公司）',
     ],
     flavor: '多种蔬菜汁的复合风味，清爽不齁甜；配方思路来自公开的《哈佛蔬菜汤》经典配比。',
     serving: [
-      { scene: '随餐伴侣', detail: '正餐里加一袋，作为蔬菜汁的一部分' },
-      { scene: '营养早餐', detail: '配酸奶、配面包都合适' },
+      { scene: '酱汁替代', detail: '替沙拉酱，或做意面伴侣' },
+      { scene: '餐食营养剂', detail: '番茄牛腩加一些' },
+      { scene: '欧包伴侣', detail: '搭配欧包食用' },
     ],
     servingImage: {
       src: '/images/products/harvard-serving.webp',
-      alt: '金俐奇哈佛蔬菜后生元饮品与沙拉、意面、面包的饮用场景实拍',
+      alt: '金俐奇哈佛蔬菜酵萃与沙拉、意面、面包的饮用场景实拍',
     },
     ingredient: {
       src: '/images/products/harvard-ingredient.webp',
-      alt: '紫甘蓝、甜菜根、胡萝卜、南瓜与羽衣甘蓝的静物摄影，哈佛蔬菜后生元饮品的发酵基底',
+      alt: '紫甘蓝、甜菜根、胡萝卜、南瓜与羽衣甘蓝的静物摄影，哈佛蔬菜酵萃的发酵基底',
       caption: '发酵基底：多种蔬菜汁',
     },
     headlineFacts: [
-      { k: '规格', v: '100g/袋 × 7 袋/盒' },
+      { k: '规格', v: '100g/袋' },
       { k: '膳食纤维', v: '2.30 g/100g', num: true },
-      { k: '热量', v: '约 31 kcal/袋' },
+      { k: '热量', v: '约 30.8 大卡/100g' },
       { k: '报告编号', v: 'A2260496927101003E · 华测' },
     ],
     nutrition: {
@@ -341,8 +339,8 @@ export const PRODUCTS: Product[] = [
  * 零功效表述、零绝对化用语、不提配料表细节（配料表待确认）
  */
 export const HOME_DESC: Record<string, string> = {
-  carrot: '以 100% 胡萝卜汁为唯一原料，恒温发酵 24 小时——单一，是为了让发酵足够彻底。',
-  blueberry: '蓝莓全果原浆发酵，连籽带果肉一起进罐、不做澄清过滤——膳食纤维原样留在每一袋里。',
+  carrot: '以 100% 胡萝卜汁为唯一原料，经定制益生菌充分发酵——单一，是为了让发酵足够彻底。',
+  blueberry: '蓝莓全果原浆发酵，连籽带果肉一起进罐、不做澄清过滤——膳食纤维原样留在每一瓶里。',
   harvard: '多种蔬菜汁复合发酵，配方思路参考公开的蔬菜汤配比——一锅好汤的思路，交给发酵来完成。',
 };
 
@@ -357,7 +355,7 @@ export const HOME_HERO: Record<string, { value: string; unit: string; label: str
     unit: 'μg/100g',
     label: '总胡萝卜素 · 每 100g 成品实测',
     org: 'SGS 上海',
-    tags: ['单一原料', '24 小时恒温发酵', '常温即饮'],
+    tags: ['单一原料', '保留膳食纤维', '常温即饮'],
   },
   blueberry: {
     value: '161',
@@ -371,7 +369,7 @@ export const HOME_HERO: Record<string, { value: string; unit: string; label: str
     unit: 'g/100g',
     label: '膳食纤维 · 每 100g 成品实测（NRV 9%）',
     org: '华测',
-    tags: ['多种蔬菜汁', '24 小时恒温发酵', '常温即饮'],
+    tags: ['多种蔬菜汁', '保留膳食纤维', '常温即饮'],
   },
 };
 
