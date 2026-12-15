@@ -50,6 +50,8 @@ const schema = {
 <BaseLayout title={title} description={description} schema={schema}>
   <!-- 八款产品卡片：按产品线分组，每组单独一行 -->
   <section class="section bg-surface">
+    <!-- 首屏删除后保留页面主题：隐藏 H1，文字与可见层的分组/产品名一致 -->
+    <h1 class="sr-only">金俐奇产品中心：果蔬发酵、药食同源、发酵豆奶、技术赋能四大类共八款发酵饮品</h1>
     <div class="container-x space-y-12">
       {groups.map((g) => (
         <div class="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">

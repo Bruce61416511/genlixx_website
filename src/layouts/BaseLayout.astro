@@ -17,6 +17,18 @@ const { title = titleSuffix, description = BRAND.description, schema, noindex = 
 const canonical = new URL(Astro.url.pathname, BRAND.siteUrl).href;
 const currentPath = Astro.url.pathname;
 
+// 页面主题色：顶栏/页脚全站统一，仅首屏按频道换浅色底（首页保持原样）。
+// 各页面文件无需改动，按路径在这里集中映射；新增页面加一条即可。
+const toneMap = [
+  { match: /^\/products(\/|$)/, tone: 'products' },
+  { match: /^\/about(\/|$)/, tone: 'about' },
+  { match: /^\/reports(\/|$)/, tone: 'reports' },
+  { match: /^\/faq(\/|$)/, tone: 'faq' },
+  { match: /^\/learn(\/|$)/, tone: 'learn' },
+  { match: /^\/contact(\/|$)/, tone: 'contact' },
+];
+const pageTone = toneMap.find((m) => m.match.test(currentPath))?.tone ?? '';
+
 // Organization 全站基础结构化数据（GEO 模块 3 要求）
 const orgSchema = {
   '@context': 'https://schema.org',
@@ -159,7 +171,7 @@ const nav = [
       </nav>
     </header>
 
-    <main id="main"><slot /></main>
+    <main id="main" class={pageTone ? `page-${pageTone}` : ''}><slot /></main>
 
     <!-- 页脚：亮蓝，全站唯一深色大面积 -->
     <footer class="site-footer text-[13px] text-white/70">
@@ -181,24 +193,6 @@ const nav = [
             <p class="mt-2 text-[12px] text-white/50">{BRAND.company}</p>
           </div>
 
-          <div class="flex flex-wrap gap-x-16 gap-y-6">
-            <div>
-              <div class="mb-3 text-[12px] font-bold tracking-[0.14em] text-white/45">了解</div>
-              <div class="flex flex-col gap-2.5">
-                <a href="/products" class="hover:text-white">产品</a>
-                <a href="/about" class="hover:text-white">品牌与工厂</a>
-                <a href="/reports" class="hover:text-white">检测报告</a>
-              </div>
-            </div>
-            <div>
-              <div class="mb-3 text-[12px] font-bold tracking-[0.14em] text-white/45">内容</div>
-              <div class="flex flex-col gap-2.5">
-                <a href="/faq" class="hover:text-white">常见问题</a>
-                <a href="/learn" class="hover:text-white">科普内容</a>
-                <a href="/contact" class="hover:text-white">联系我们</a>
-              </div>
-            </div>
-          </div>
         </div>
 
         <div class="flex flex-wrap justify-between gap-3 pt-6 text-[12px] text-white/45">

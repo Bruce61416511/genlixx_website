@@ -715,6 +715,41 @@
   color: var(--color-ink);
 }
 
+/* ==========================================================================
+   页面主题色：顶栏/页脚全站统一，仅首屏按频道换浅色底 + 同色系深色字。
+   由 BaseLayout 按路径给 main 打 .page-xxx；往下的 section 保持原色，不干扰阅读。
+   ========================================================================== */
+.page-products  > section:first-of-type { --tone-bg: #E8F4FA; --tone-ink: #1A6087; }
+.page-about     > section:first-of-type { --tone-bg: #D9ECF8; --tone-ink: #14568F; }
+.page-reports   > section:first-of-type { --tone-bg: #E1EAF7; --tone-ink: #33538A; }
+.page-faq       > section:first-of-type { --tone-bg: #EAF2FC; --tone-ink: #28619B; }
+.page-learn     > section:first-of-type { --tone-bg: #E9ECF8; --tone-ink: #4A528F; }
+.page-contact   > section:first-of-type { --tone-bg: #DCE9F4; --tone-ink: #2C5A80; }
+
+main[class*="page-"] > section:first-of-type {
+  background: var(--tone-bg);
+}
+main[class*="page-"] > section:first-of-type .eyebrow {
+  color: var(--tone-ink);
+}
+main[class*="page-"] > section:first-of-type .eyebrow::before {
+  background: var(--tone-ink);
+}
+main[class*="page-"] > section:first-of-type h1,
+main[class*="page-"] > section:first-of-type h2 {
+  color: var(--tone-ink);
+}
+main[class*="page-"] > section:first-of-type h1 .text-brand,
+main[class*="page-"] > section:first-of-type h2 .text-brand {
+  color: var(--tone-ink);
+}
+
+/* 收尾段：与首屏同色系浅色，形成「浅主题→白→同色浅收尾→白合规」呼应。
+   仅 FAQ / 报告 / 科普 三页有此段；产品/联系页无收尾段、about 深墨段与首页均不带 tone-tail。 */
+.page-faq     .tone-tail { background: #FBF0DE; }
+.page-reports .tone-tail { background: #E1EAF7; }
+.page-learn   .tone-tail { background: #EDE8F7; }
+
 /* 页脚：亮蓝底（替换原深墨，白字体系沿用） */
 .site-footer {
   background: #0071CE;

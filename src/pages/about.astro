@@ -4,10 +4,10 @@
 //   工厂半边内容来源：材料拆分/03-信任背书/{供应链与工厂,专利}.md
 // 合规红线：普通食品、零功效宣称。手册中涉及吸收率与营养结果的表述一律软化；
 //   「破壁 / 大分子拆解为小分子」保留作纯工艺描述（用户 2026-12-10 拍板）。
-//   生产/车间/认证主语一律写「合作方 / 生产方」，不写「我们自建」；资质未核实前只留占位。
+//   菌种与发酵工艺合作方段落：知识库/工厂简介/百芮生物益生菌发酵产品简介202510.pptx 第 2 页 + 材料拆分/03-信任背书/{供应链与工厂,专利}.md
+//   主语一律写「合作方」，不写「我们自建」；资质名称与证书数字未经核实前不上官网。
 // 决策记录：2026-12-14 用户拍板「以新手册为准」，品牌/技术/文案口径对齐 1209-2；使命愿景按手册 P7；鹭鸟 IP 卡片保留；领导布局图不作约束。
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ContentPlanningSlot from '../components/ContentPlanningSlot.astro';
 import { BRAND, titleSuffix } from '../consts';
 
 const title = `品牌与工厂｜${titleSuffix}`;
@@ -260,11 +260,27 @@ const schema = {
         净化车间等产能设施属生产方；发酵工艺相关专利的权利人为杭州百芮生物科技有限公司，本站按实际权利人标注。
       </p>
 
-      <ContentPlanningSlot
-        title="杭州研发与菌种中心"
-        description="补充研发主体与品牌方的关系、可公开的研发能力事实、菌种或实验室实景；所有资质、面积、荣誉和技术数字需先核实主体归属与有效状态。"
-        asset="研发中心实景 / 研发资料"
-      />
+      <h3 id="partner-strains" class="mt-14 text-h2 text-ink">菌种与发酵工艺合作方</h3>
+      <p class="prose-x mt-4">
+        金俐奇（GENLIXX）产品的发酵菌种由合作方杭州百芮生物科技有限公司提供。品牌方杭州冠菌科技有限公司负责产品定义、配方与品控标准；菌种与发酵工艺由合作方支持；生产由苏州实金生物科技有限公司（江苏昆山）代工完成；成品由第三方机构检测。
+      </p>
+      <p class="prose-x mt-4">
+        合作方资料显示，其坐落于杭州萧山国家级经济开发区，在杭州与中国台湾设有实验室，提供原物料及配方开发的一站式服务。相关研发条件、资质与专利均归属合作方，本站不列为品牌方自有资产；生产环节采用的发酵工艺发明专利（专利号 ZL 2018 1 1018241.3）权利人亦为杭州百芮生物科技有限公司。
+      </p>
+      <figure class="mt-8 max-w-[640px]">
+        <img
+          src="/images/about/partner-bairui-building.webp"
+          alt="合作方杭州百芮生物科技有限公司（BIORACE）位于杭州萧山的厂区大楼实景，出自其益生菌发酵技术产品介绍资料"
+          class="block h-auto w-full"
+          width="1000"
+          height="620"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption class="mt-2.5 text-meta text-ink-soft">
+          合作方厂区实景 · 图片由合作方资料提供，相关说明以本页文字为准
+        </figcaption>
+      </figure>
 
       <!-- 生产车间实景（裁自品牌物料图，配文按"合作工厂"主语重写，原图"工厂自建"表述不采用） -->
       <h3 class="mt-14 text-h3 text-ink">生产车间实景</h3>
