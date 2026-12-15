@@ -585,14 +585,14 @@
 .category-row + .category-row {
   margin-top: 12px;
 }
-/* 品牌简介强调区：淡蓝底，文字沿用全站默认深色（不反白） */
+/* 品牌简介强调区：淡蓝底，文字沿用全站默认深色（不反白）；胶囊字用亮蓝 */
 .intro-hero {
   background: #D9ECF8;
 }
 .intro-chip {
   border: 1px solid var(--color-line);
   background: var(--color-canvas);
-  color: var(--color-ink);
+  color: var(--color-brand);
 }
 
 /* 深蓝档：覆盖语义变量，文字自动反白 */

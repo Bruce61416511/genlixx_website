@@ -205,20 +205,32 @@ const schema = {
       <h2 class="mt-6 text-h2 text-ink">技术平台 ｜ 生物转化</h2>
       <p class="prose-x mt-6 max-w-[860px]">{techIntro}</p>
 
-      <div class="mt-12 grid gap-6">
+      <!-- 扁平排布：不再用「白卡片里再套灰框」，标题 / 要点细线列表 / 两栏说明直接落在页面底色上 -->
+      <div class="mt-12 max-w-[960px] space-y-10">
         {techPaths.map((p) => (
-          <article class="card min-w-0">
+          <div>
             <h3 class="text-[19px] font-bold text-ink">{p.k}</h3>
-            <ul class="mt-5 space-y-2.5">
+            <ul class="mt-6 border-t border-line">
               {p.items.map((it) => (
-                <li class="text-[14px] leading-[1.9] text-ink-soft">· {it}</li>
+                <li class="flex gap-3 border-b border-line py-4 text-[14px] leading-[1.9] text-ink-soft">
+                  <span class="flex-none text-brand">·</span>
+                  <span>{it}</span>
+                </li>
               ))}
             </ul>
-            <div class="mt-6 rounded-card border border-line bg-canvas px-4 py-3 text-[13px] leading-[1.8] text-ink-soft">
-              {p.spec}
+            <div class="mt-8 grid gap-x-12 gap-y-5 sm:grid-cols-2">
+              {p.spec && (
+                <p class="text-[13px] leading-[1.9] text-ink-soft">
+                  <span class="font-semibold text-ink">工艺特征：</span>{p.spec.replace('工艺特征：', '')}
+                </p>
+              )}
+              {p.products && (
+                <p class="text-[13px] leading-[1.9] text-ink-soft">
+                  <span class="font-semibold text-ink">代表产品：</span>{p.products.replace('代表产品：', '')}
+                </p>
+              )}
             </div>
-            {p.products && <p class="mt-4 text-[13px] leading-[1.8] text-ink-soft">{p.products}</p>}
-          </article>
+          </div>
         ))}
       </div>
 
