@@ -38,7 +38,8 @@ const orgSchema = {
   name: BRAND.nameFull,
   legalName: BRAND.company,
   description: BRAND.description,
-  url: BRAND.siteUrl,
+  // GEO：url 与 canonical / sitemap 统一带尾斜杠，避免同一实体出现两个官方 URL
+  url: `${BRAND.siteUrl}/`,
   slogan: BRAND.slogan,
   telephone: '0571-86685278',
   email: 'bd@genlixx.com',

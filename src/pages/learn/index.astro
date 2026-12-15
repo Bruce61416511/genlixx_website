@@ -8,7 +8,7 @@ import { getCollection } from 'astro:content';
 
 const title = `科普内容｜${titleSuffix}`;
 const description =
-  '金俐奇（GENLIXX）营养科普：后生元与益生菌的区别、肠道菌群与日常饮食的关系等主题，用大白话讲清楚发酵这件事。内容为大众科普，不构成医疗建议。';
+  '金俐奇（GENLIXX）营养科普：发酵与益生菌、肠道菌群与日常饮食、换季期间的饮食常识、植物基饮品的原料与工艺、配料表与清洁标签、营养成分表与检测报告读法、活菌型与常温发酵饮的区别等主题，用大白话讲清楚发酵这件事。内容为大众科普，不构成医疗建议。';
 
 const all = (await getCollection('articles', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
@@ -22,23 +22,13 @@ for (const a of all) {
   else groups.push({ category: a.data.category, items: [a] });
 }
 
-// 撰写中的主题（来自 8 篇大纲，只列标题、不给链接——写完一篇上一篇）
-const planned = [
-  '灭活的后生元，为什么还有人喝？',
-  '发酵豆乳和普通豆奶有什么不一样？',
-  '换季总觉得肠胃不太舒服，饮食上能注意什么？',
-  '后生元饮品怎么喝？什么场景适合？',
-  '后生元饮品 vs 酸奶 vs 普通饮料：六个维度对比',
-  '植物基饮品为什么越来越受欢迎？',
-];
-
 const fmt = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   name: '金俐奇科普内容',
-  url: `${BRAND.siteUrl}/learn`,
+  url: `${BRAND.siteUrl}/learn/`,
   description,
   inLanguage: 'zh-CN',
   mainEntity: {
@@ -64,7 +54,7 @@ const schema = {
         把发酵这件事，<br />讲明白
       </h1>
       <p class="mt-6 max-w-[640px] text-lead text-ink-soft">
-        这里只做一件事：用大白话讲清楚发酵、后生元和日常饮食的关系。我们只讲定义、工艺和数据，不讲神奇功效——内容为大众科普，不构成医疗建议。
+        这里只做一件事：用大白话讲清楚发酵、配料表和检测数据。我们只讲定义、工艺和数据，不讲神奇功效——内容为大众科普，不构成医疗建议。
       </p>
     </div>
   </section>
@@ -101,36 +91,28 @@ const schema = {
     </div>
   </section>
 
-  <!-- 撰写中 -->
+  <!-- 内容标准 -->
   <section class="tone-tail bg-brand-500">
     <div class="container-x py-14">
-      <h2 class="text-h2 text-ink">这些主题正在路上</h2>
-      <p class="prose-x mt-4">
-        以下主题已列入写作计划，每完成一篇、经过审核即发布一篇——我们不为了凑数量而降低内容标准。
+      <h2 class="text-h2 text-ink">内容以公开信息为准</h2>
+      <p class="prose-x mt-4 max-w-[820px]">
+        本栏目已发布的文章，以官网产品页、产品实物标签与第三方检测报告等公开信息为准；新增主题经审核后发布——我们不为了凑数量而降低内容标准。
       </p>
-      <ul class="mt-8 grid max-w-[820px] gap-3 sm:grid-cols-2">
-        {planned.map((t) => (
-          <li class="flex items-start gap-3 text-[14px] leading-[1.8] text-ink">
-            <span class="mt-[10px] block h-[5px] w-[5px] flex-none bg-brand"></span>
-            <span>{t}<span class="ml-2 text-meta text-ink-soft">撰写中</span></span>
-          </li>
-        ))}
-      </ul>
     </div>
   </section>
 
-  <!-- 常见问题速查：规划图 /learn/ 下挂的三组科普问答，正文统一放在 /faq（FAQPage 结构化数据），此处给入口 -->
+  <!-- 常见问题速查：/learn/ 下挂的四组科普问答，正文统一放在 /faq（FAQPage 结构化数据），此处给入口 -->
   <section class="section bg-surface">
     <div class="container-x">
       <div class="max-w-[640px]">
         <span class="eyebrow">FAQ · 常见问题速查</span>
-        <h2 class="mt-5 text-h2 text-ink">关于发酵与后生元，<span class="text-brand">常被问到的 17 个问题</span></h2>
+        <h2 class="mt-5 text-h2 text-ink">关于发酵与日常饮食，<span class="text-brand">常被问到的问题</span></h2>
         <p class="mt-4 text-lead text-ink-soft">
-          肠道菌群、后生元与益生菌发酵技术，以及金俐奇这款饮品本身——常见疑问按主题整理成可直接引用的短答，统一放在「常见问题」页。
+          肠道菌群、发酵工艺、配料、营养数据与日常饮食——常见疑问按主题整理成可直接引用的短答，统一放在「常见问题」页。
         </p>
       </div>
 
-      <div class="mt-10 grid gap-5 md:grid-cols-3">
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
         {[
           {
             n: '01',
@@ -141,17 +123,24 @@ const schema = {
           },
           {
             n: '02',
-            c: '6 个问题',
-            t: '后生元与益生菌发酵技术',
-            d: '益生菌、益生元、后生元的区别，ISAPP 共识定义，灭活工艺与植物基原料发酵。',
-            href: '/faq#postbiotic-tech',
+            c: '4 个问题',
+            t: '生物转化与发酵技术',
+            d: '发酵工艺、生物转化、植物基原料，以及活菌型与常温型产品的区别。',
+            href: '/faq#fermentation-tech',
           },
           {
             n: '03',
             c: '5 个问题',
-            t: '关于金俐奇益生菌发酵后生元饮',
-            d: '这是一款什么产品、与普通果蔬汁和活菌型饮品的不同、怎么喝与人群提示。',
-            href: '/faq#about-our-drink',
+            t: '配料与成分',
+            d: '清洁标签的含义、配料表怎么读、植物基与常见成分疑问。',
+            href: '/faq#ingredients',
+          },
+          {
+            n: '04',
+            c: '2 个问题',
+            t: '营养数据与检测',
+            d: '营养成分表与 NRV% 的读法，以及检测报告的编号、机构与送检批次。',
+            href: '/faq#nutrition-data',
           },
         ].map((g) => (
           <a href={g.href} class="card card-hover block min-w-0">

@@ -33,9 +33,16 @@ const schema = {
   datePublished: fmt(data.pubDate),
   dateModified: fmt(data.updatedDate ?? data.pubDate),
   inLanguage: 'zh-CN',
-  // author / publisher 只以 @id 引用全站唯一 Organization（正本由 BaseLayout 在同一页注入）：
-  // 本页不再出现第二个 @type: Organization；实体全部字段由正本承载，解析器按 @id 合并取值
-  author: { '@id': `${BRAND.siteUrl}/#organization` },
+  // GEO/EEAT：author 为署名作者实体（可见署名 data.author = 金俐奇营养师），用独立 @id 标识，
+  // 不复用 #organization 的 @id（否则会覆盖组织正本的 name）；worksFor 指向全站唯一组织。
+  // publisher 仍以 @id 引用 BaseLayout 注入的 Organization 正本；本页不重复定义第二个 Organization。
+  author: {
+    '@id': `${BRAND.siteUrl}/#author-nutritionist`,
+    '@type': 'Person',
+    name: data.author,
+    ...(data.authorCredential ? { jobTitle: data.authorCredential } : {}),
+    worksFor: { '@id': `${BRAND.siteUrl}/#organization` },
+  },
   publisher: { '@id': `${BRAND.siteUrl}/#organization` },
   mainEntityOfPage: `${BRAND.siteUrl}/learn/${article.id}/`,
   keywords: data.tags.join(', '),
@@ -43,9 +50,12 @@ const schema = {
 
 // 相关阅读：同站内链（产品 / FAQ / 检测报告）
 const related = [
-  { href: '/products', label: '三款后生元饮品的原料与实测数据' },
+  { href: '/products', label: '八款产品的原料与实测数据' },
   { href: '/faq', label: '常见问题：配料、储存与饮用' },
   { href: '/reports', label: '第三方检测报告全文' },
+  { href: '/about#clean-label', label: '清洁标签：把配方写清楚' },
+  { href: '/reports#nutrition-data', label: '检测报告 · 营养数据说明' },
+  { href: '/faq#nutrition-data', label: '常见问题：营养数据与检测' },
 ];
 ---
 

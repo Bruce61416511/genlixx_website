@@ -441,6 +441,19 @@
   vertical-align: top;
 }
 
+/* 窄屏文章表格：整表横向滑动，避免中文被逐字断行（不影响页面宽度） */
+@media (max-width: 640px) {
+  .md-body table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .md-body th,
+  .md-body td {
+    white-space: nowrap;
+  }
+}
+
 /* 检测报告占位卡（报告未到位时的虚线框，报告到位后可删） */
 .card-placeholder {
   border: 1.5px dashed var(--color-line);
@@ -494,9 +507,10 @@
   max-width: none;
 }
 
-/* Hero 叠字只保留现行 Slogan；布局选 V5（2026-12-14 用户拍板）：
-   右上角右对齐（右边缘固定在容器 95% 处）、加大字号、拉开字距。
-   copy 位于 hero 容器层而非 frame 内，right 直接以视口为准，各分辨率都稳定。 */
+/* Hero 叠字只保留现行 Slogan；布局选 V3（2026-12-15 用户拍板）：
+   逗号处换行成双行、右对齐（右边缘固定在容器 95% 处）、行距 1.5、字距 .10em。
+   copy 位于 hero 容器层而非 frame 内，right 直接以视口为准，各分辨率都稳定。
+   可见层与下方 sr-only 的机器可读文本一致，<br /> 仅作视觉换行，不改变文字内容。 */
 .hero-brand-copy {
   position: absolute;
   inset: 0;
@@ -505,13 +519,14 @@
 .hero-brand-title {
   position: absolute;
   right: 5%;
-  top: 6%;
+  top: 5%;
   margin: 0;
   color: #fff;
   font-size: clamp(30px, 3.34vw, 64px);
   font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: 0.14em;
+  line-height: 1.5;
+  letter-spacing: 0.10em;
+  text-align: right;
   white-space: nowrap;
 }
 /* 窄屏：frame 恢复按宽度等比完整显示，Slogan 改为静态可读排版跟在图下方。 */
@@ -546,7 +561,10 @@
     font-size: 22px;
     letter-spacing: 0.04em;
     white-space: normal;
+    text-align: left;
   }
+  /* 窄屏：隐藏视觉换行，Slogan 按容器宽度自然排版 */
+  .hero-brand-title br { display: none; }
   /* 窄屏：产品全家福恢复按宽度完整显示，避免 2.963:1 横图被压得过小 */
   .family-hero {
     height: auto;

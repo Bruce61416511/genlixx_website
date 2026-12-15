@@ -33,7 +33,7 @@ const groups: ReportGroup[] = [
   })),
   {
     slug: 'kefir-berry',
-    name: '雪莲菌发酵物复合莓果饮',
+    name: '雪莲菌发酵饮',
     href: '/products/kefir-berry',
     reports: [
       {
@@ -54,7 +54,7 @@ const schema = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   name: '金俐奇检测报告',
-  url: `${BRAND.siteUrl}/reports`,
+  url: `${BRAND.siteUrl}/reports/`,
   description,
   inLanguage: 'zh-CN',
   mainEntity: {
@@ -143,6 +143,29 @@ const notices = [
           </div>
         </section>
       ))}
+    </div>
+  </section>
+
+  <!-- 营养数据说明：把「精准营养补充」落成可核验的数据，不写功效与适宜人群 -->
+  <section id="nutrition-data" class="section bg-canvas">
+    <div class="container-x">
+      <span class="eyebrow">NUTRITION DATA · 营养数据说明</span>
+      <h2 class="mt-6 text-h2 text-ink">把数据摊开，<span class="text-brand">选择权交给你</span></h2>
+      <p class="prose-x mt-6 max-w-[860px]">
+        「精准营养补充」在我们这里不是按人群给结论，而是把可核验的数据完整公开：每款产品在「产品中心」对应页面列出配料、营养成分表与净含量规格；本页列出第三方检测报告的报告编号、出具机构、签发日期与关键实测值，并提供完整 PDF。你可以按发酵基底、规格和实测数值自行比较与选择，我们不对数据作额外评价，也不替你判断适合与否。
+      </p>
+      <p class="prose-x mt-4 max-w-[860px]">
+        目前公开的 {total} 份报告覆盖胡萝卜酵萃、蓝莓酵萃、哈佛蔬菜酵萃与雪莲菌发酵饮；果蔬酵萃的净含量分别为 60g/瓶（胡萝卜酵萃、蓝莓酵萃）与 100g/袋（哈佛蔬菜酵萃）。报告中的样品名称与规格为送检时标注，与现行产品名称、规格可能不同，现行信息以产品页及产品实物标签为准。
+      </p>
+      <div class="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-[14px] font-semibold text-brand">
+        <a href="/products" class="hover:text-brand-deep">查看八款产品的配料与规格 →</a>
+        <a href="/faq#ingredients" class="hover:text-brand-deep">配料与成分问答 →</a>
+        <a href="/about#clean-label" class="hover:text-brand-deep">清洁标签说明 →</a>
+        <a href="/faq#nutrition-data" class="hover:text-brand-deep">营养数据与检测问答 →</a>
+        <a href="/learn/how-to-read-nutrition-label" class="hover:text-brand-deep">营养成分表怎么读 →</a>
+        <a href="/learn/how-to-read-test-report" class="hover:text-brand-deep">检测报告怎么读 →</a>
+        <a href="/learn" class="hover:text-brand-deep">科普内容中心 →</a>
+      </div>
     </div>
   </section>
 

@@ -7,7 +7,7 @@ const schema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: BRAND.nameFull,
-  url: BRAND.siteUrl,
+  url: `${BRAND.siteUrl}/`,
   description: BRAND.description,
   inLanguage: 'zh-CN',
 };
@@ -74,8 +74,8 @@ const categoryLines = [
       { k: '代表产品', v: '雪莲菌发酵饮 / 文旅地标产品 / 定制研发解决方案' },
     ],
     images: [
-      { src: '/images/categories/tech-kefir.webp', w: 798, h: 801, alt: '雪莲菌发酵物复合莓果饮：含雪莲菌发酵物、乳清蛋白与胶原蛋白，25mL×30支礼盒装' },
-      { src: '/images/categories/tech-pear.webp', w: 845, h: 596, alt: '后生元蜜梨石斛饮：益生菌发酵饮品，梨与石斛配方，200mL×6瓶礼盒装' },
+      { src: '/images/categories/tech-kefir.webp', w: 798, h: 801, alt: '雪莲菌发酵饮：含雪莲菌发酵物、乳清蛋白与胶原蛋白，25mL×30支礼盒装' },
+      { src: '/images/categories/tech-pear.webp', w: 845, h: 596, alt: '蜜梨石斛饮：益生菌发酵饮品，梨与石斛配方，200mL×6瓶礼盒装' },
     ],
   },
 ];
@@ -102,7 +102,7 @@ const categoryLines = [
            机器可读版本仍在下方 sr-only 中供搜索引擎与 AI 抓取。
            放在 hero 容器层而非 frame 内，右对齐位置以视口为准，各分辨率都稳定。 -->
       <div class="hero-brand-copy" aria-hidden="true">
-        <h2 class="hero-brand-title">天然植物发酵，精准营养补充</h2>
+        <h2 class="hero-brand-title">天然植物发酵，<br />精准营养补充</h2>
       </div>
     </div>
     <h1 class="sr-only">{BRAND.nameFull}：专注天然植物与生物转化技术的精准营养补充食品品牌</h1>
@@ -163,6 +163,9 @@ const categoryLines = [
         <div>
           <span class="eyebrow">OUR DRINKS</span>
           <h2 class="mt-5 text-h2 text-ink">产品<span class="text-brand">陈列区</span></h2>
+          <p class="prose-x mt-4 max-w-[720px]">
+            四条产品线、八款发酵饮品，各自的发酵基底、规格与配料口径都写在产品页；营养成分表与第三方检测实测值可在「<a href="/reports#nutrition-data" class="font-semibold text-brand hover:text-brand-deep">检测报告 · 营养数据说明</a>」对照查看，便于按公开数据自行选择。
+          </p>
         </div>
       </div>
     </div>

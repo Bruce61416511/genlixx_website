@@ -32,9 +32,18 @@ const values = [
 const intro = [
   '金俐奇是一家以益生菌发酵天然植物为技术驱动的精准营养补充食品品牌。',
   '我们相信，好的营养来自天然植物本身，更关键的是对待植物的加工与发酵方式。围绕这一信念，金俐奇建立了以益生菌发酵为核心的生物转化工艺体系：发酵，让植物细胞壁打开、植物中的营养物质由大分子拆解为小分子。',
-  '从果蔬原浆发酵饮、发酵豆奶（豆乳）饮料，到药食同源发酵饮——金俐奇围绕不同人群、不同场景，提供可选择的精准营养方案。我们不堆叠无用的成分，也不制造焦虑。金俐奇用干净的配料表和生物转化工艺，把营养的选择权交还给消费者。',
+  '从果蔬原浆发酵饮、发酵豆奶（豆乳）饮料，到药食同源发酵饮——金俐奇把不同发酵基底、规格与实测数据完整公开。我们不堆叠无用的成分，也不制造焦虑，用干净的配料表和生物转化工艺，把营养的选择权交还给消费者。',
 ];
 const keywords = ['天然植物', '生物转化', '精准营养', '清洁标签'];
+
+// 清洁标签四要素（手册 1209-2 P9 / P12 的「原果原浆发酵｜保留膳食纤维｜常温长保｜不添加其他成分」）
+// 限定在果蔬发酵饮等常温产品；豆乳为活菌型，贮存条件另按标签标示。
+const cleanLabel = [
+  '原果原浆发酵 —— 以水果、蔬菜的原果原浆作为发酵基底',
+  '保留膳食纤维 —— 发酵后仍保留原料中的膳食纤维',
+  '常温长保 —— 果蔬发酵饮采用杀菌型灌装，按标签标示条件存放',
+  '不添加其他成分 —— 配料表干净透明，具体以产品实物标签为准',
+];
 
 // 品牌故事四段式（手册 1209-2 P6；主语与吸收率表述已软化，工艺描述保留）
 const story = [
@@ -96,7 +105,7 @@ const schema = {
   '@context': 'https://schema.org',
   '@type': 'AboutPage',
   name: '金俐奇品牌与工厂',
-  url: `${BRAND.siteUrl}/about`,
+  url: `${BRAND.siteUrl}/about/`,
   description,
   inLanguage: 'zh-CN',
   // 只引用全站唯一的 Organization 节点（与 /contact/ 一致），页面内不再重复定义实体
@@ -236,6 +245,26 @@ const schema = {
 
       <p class="mt-8 text-[14px] leading-[1.9] text-ink-soft">
         配料与检测：不添加防腐剂、人工香精、人工色素。
+      </p>
+
+      <!-- 清洁标签：把关键词落成可核验的真文字，并与 FAQ / 科普 / 检测报告互链 -->
+      <h3 id="clean-label" class="mt-14 text-h3 text-ink">清洁标签：把配方写清楚</h3>
+      <p class="prose-x mt-4">
+        「清洁标签」对我们不是一句口号，而是把配方摊开给人看：以原果原浆为发酵基底、保留膳食纤维、常温长保、不添加其他成分。配料表中的每一样都可在对应产品页查到，成品的营养成分与关键实测值由第三方机构检测并全文公开。具体到某一款产品是否含防腐剂、人工香精、人工色素，以及过敏原与营养成分信息，一律以产品实物标签的配料表为准。
+      </p>
+      <ul class="mt-8 grid max-w-[900px] gap-x-12 border-t border-line sm:grid-cols-2">
+        {cleanLabel.map((t) => (
+          <li class="flex gap-3 border-b border-line py-4 text-[14px] leading-[1.9] text-ink-soft">
+            <span class="flex-none text-brand">·</span>
+            <span>{t}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-5 text-[14px] leading-[1.9] text-ink-soft">
+        上述四要素针对果蔬发酵饮等常温产品；发酵豆奶（豆乳）饮料为活菌型，贮存条件按产品标签标示，与常温产品不同。
+      </p>
+      <p class="mt-5 text-[14px] leading-[1.9] text-ink-soft">
+        更多读法见科普内容《<a href="/learn/how-to-read-ingredient-list" class="font-semibold text-brand hover:text-brand-deep">配料表怎么读</a>》；配料与成分相关问答见「<a href="/faq#ingredients" class="font-semibold text-brand hover:text-brand-deep">常见问题</a>」，实测数值见「<a href="/reports" class="font-semibold text-brand hover:text-brand-deep">检测报告</a>」页。
       </p>
     </div>
   </section>

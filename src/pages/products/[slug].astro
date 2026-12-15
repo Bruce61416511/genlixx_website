@@ -26,10 +26,10 @@ const schema = [
     '@type': 'Product',
     name: p.name,
     description: p.positioning,
-    url: `${BRAND.siteUrl}/products/${p.slug}`,
+    url: `${BRAND.siteUrl}/products/${p.slug}/`,
     image: [`${BRAND.siteUrl}/images/products/${p.slug}@2x.webp`],
     brand: { '@type': 'Brand', name: BRAND.nameFull },
-    category: '植物基发酵饮品 / 后生元饮品',
+    category: '植物基发酵饮品',
     additionalProperty: [
       { '@type': 'PropertyValue', name: '规格', value: p.spec },
       { '@type': 'PropertyValue', name: '贮存条件', value: p.storage },
@@ -41,9 +41,9 @@ const schema = [
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: '首页', item: BRAND.siteUrl },
-      { '@type': 'ListItem', position: 2, name: '产品中心', item: `${BRAND.siteUrl}/products` },
-      { '@type': 'ListItem', position: 3, name: p.name, item: `${BRAND.siteUrl}/products/${p.slug}` },
+      { '@type': 'ListItem', position: 1, name: '首页', item: `${BRAND.siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: '产品中心', item: `${BRAND.siteUrl}/products/` },
+      { '@type': 'ListItem', position: 3, name: p.name, item: `${BRAND.siteUrl}/products/${p.slug}/` },
     ],
   },
 ];

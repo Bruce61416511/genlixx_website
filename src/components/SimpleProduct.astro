@@ -52,7 +52,7 @@ const schema = [
     '@type': 'Product',
     name,
     description: descText,
-    url: `${BRAND.siteUrl}/products/${slug}`,
+    url: `${BRAND.siteUrl}/products/${slug}/`,
     image: [`${BRAND.siteUrl}${img}`],
     brand: { '@type': 'Brand', name: BRAND.nameFull },
     category: series,
@@ -62,9 +62,9 @@ const schema = [
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: '首页', item: BRAND.siteUrl },
-      { '@type': 'ListItem', position: 2, name: '产品中心', item: `${BRAND.siteUrl}/products` },
-      { '@type': 'ListItem', position: 3, name, item: `${BRAND.siteUrl}/products/${slug}` },
+      { '@type': 'ListItem', position: 1, name: '首页', item: `${BRAND.siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: '产品中心', item: `${BRAND.siteUrl}/products/` },
+      { '@type': 'ListItem', position: 3, name, item: `${BRAND.siteUrl}/products/${slug}/` },
     ],
   },
 ];

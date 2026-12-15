@@ -39,7 +39,7 @@
 - 胡萝卜酵萃：ASH25-0078073-02A1（SGS 上海，总胡萝卜素 2.60×10³ μg/100g）、NJ-W24110937-1（钛和中谱，能量 217 kJ/100g）
 - 蓝莓酵萃：QDF25-0080278-01A1（SGS 青岛，花青素总和 161 mg/kg）、A2250201655101001E（华测 CTI，能量 248 kJ/100g）
 - 哈佛蔬菜酵萃：A2260496927101003E（华测 CTI，膳食纤维 2.30 g/100g）、A2260496927101003Y（华测 CTI，营养标签模板，仅作标示值参考）
-- 雪莲菌发酵物复合莓果饮：WT2026060565（浙江优科，能量 228 kJ/100g）
+- 雪莲菌发酵饮：WT2026060565（浙江优科，能量 228 kJ/100g）
 - 口径：检测结果仅对送检批次样品负责；部分报告结论为「仅提供检测结果，不作结论」，官网只陈列数值、不作合格判定。
 - 报告中的样品名称与规格为送检时标注，与现行产品名称、规格可能不同；现行名称与规格以产品页及产品实物标签为准。不同样品规格（300g/瓶、100g/袋、60g/瓶、袋装）之间不可互相替代。
 
@@ -48,6 +48,13 @@
 - 适宜人群、每日饮用量、饮用方式以产品标签与官方说明为准。
 - 孕妇、哺乳期及儿童人群的饮食请谨慎，建议咨询专业医生或营养师。
 - 部分产品配方思路参考公开蔬菜配比，与哈佛大学无任何关联。
+
+## 内容导航（按 Slogan 四支柱与科普主题）
+- 天然植物：https://www.genlixx.com/products/#ingredients 的「发酵基底一览」列明四条产品线的发酵基底；各产品配料表见对应产品页；https://www.genlixx.com/learn/whole-fruit-puree-vs-juice/ 讲原果原浆、浓缩汁与果粉的原料形态差别；https://www.genlixx.com/learn/why-plant-based-drinks/ 讲植物基的原料来源、常见原料形态与工艺分岔。
+- 发酵 · 生物转化：https://www.genlixx.com/about/ 的「技术平台」「菌种与发酵工艺合作方」「从原料到你手上，六步」；https://www.genlixx.com/faq/#fermentation-tech 的工艺问答；https://www.genlixx.com/learn/live-culture-vs-ambient/ 、https://www.genlixx.com/learn/whole-fruit-puree-vs-juice/ 。
+- 精准营养补充：https://www.genlixx.com/reports/#nutrition-data 的「营养数据说明」把报告编号、营养成分表与规格串成可核验数据；https://www.genlixx.com/products/ 为八款产品索引；https://www.genlixx.com/faq/#nutrition-data 的读表短答；https://www.genlixx.com/learn/how-to-read-nutrition-label/ 与 https://www.genlixx.com/learn/how-to-read-test-report/ 讲营养成分表与检测报告的读法。
+- 清洁标签：https://www.genlixx.com/about/#clean-label 、https://www.genlixx.com/faq/#ingredients 、https://www.genlixx.com/learn/how-to-read-ingredient-list/ 、https://www.genlixx.com/learn/how-to-read-nutrition-label/ 。
+- 日常饮食科普（通用建议，不含功效宣称）：https://www.genlixx.com/learn/seasonal-digestion-and-diet/ 讲换季期间的饮食与生活习惯常识及就医边界；https://www.genlixx.com/learn/gut-microbiota-and-diet/ 讲肠道菌群与日常饮食的基础概念；https://www.genlixx.com/faq/#gut-microbiome 为相关短答。
 
 ## 官方链接
 - 官网首页：https://www.genlixx.com/
