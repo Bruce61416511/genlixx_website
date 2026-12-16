@@ -134,7 +134,7 @@ const nav = [
               <a
                 href={item.href}
                 class:list={[
-                  'site-nav-link transition-colors duration-200',
+                  'site-nav-link transition-all duration-200',
                   currentPath.startsWith(item.href) ? 'is-active' : '',
                 ]}
               >
@@ -142,7 +142,37 @@ const nav = [
               </a>
             ))}
           </nav>
-          <a href="/contact" class="btn btn-nav hidden md:inline-flex">联系我们</a>
+          <div class="relative hidden md:block">
+            <button
+              type="button"
+              id="contact-toggle"
+              class="btn btn-nav"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="contact-popover"
+            >
+              联系我们
+            </button>
+            <!-- 点击后展开的联系方式直角方框：与报告卡片同一套耳语叠层阴影；内容为联系页真实口径 -->
+            <div id="contact-popover" class="contact-popover hidden" aria-label="联系方式">
+              <p class="contact-popover-title">联系我们</p>
+              <dl class="contact-popover-list">
+                <div>
+                  <dt>客服电话</dt>
+                  <dd><a href="tel:057186685278">0571-86685278</a></dd>
+                </div>
+                <div>
+                  <dt>邮箱</dt>
+                  <dd><a href="mailto:bd@genlixx.com">bd@genlixx.com</a></dd>
+                </div>
+                <div>
+                  <dt>公司地址</dt>
+                  <dd>浙江省杭州市滨江区江南大道 9 号 智慧之门中心</dd>
+                </div>
+              </dl>
+              <a href="/contact/" class="contact-popover-more">查看完整联系信息 →</a>
+            </div>
+          </div>
           <button
             type="button"
             id="nav-toggle"
@@ -209,6 +239,25 @@ const nav = [
       toggle?.addEventListener('click', () => {
         const open = panel?.classList.toggle('hidden') === false;
         toggle.setAttribute('aria-expanded', String(open));
+      });
+
+      const contactToggle = document.getElementById('contact-toggle');
+      const contactPop = document.getElementById('contact-popover');
+      const setContactOpen = (open: boolean) => {
+        contactPop?.classList.toggle('hidden', !open);
+        contactToggle?.setAttribute('aria-expanded', String(open));
+      };
+      contactToggle?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setContactOpen(contactPop?.classList.contains('hidden') ?? false);
+      });
+      document.addEventListener('click', (e) => {
+        if (contactPop?.classList.contains('hidden')) return;
+        const target = e.target as Node;
+        if (!contactPop.contains(target) && !contactToggle?.contains(target)) setContactOpen(false);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setContactOpen(false);
       });
     </script>
   </body>

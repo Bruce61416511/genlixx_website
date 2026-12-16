@@ -92,11 +92,19 @@ const categoryLines = [
           src="/images/hero/brand-story-wide.webp?v=1"
           width="2560"
           height="864"
-          alt="金俐奇品牌故事：天然植物发酵，精准营养补充——蔬果与白鹅构成的主视觉"
+          alt="金俐奇品牌故事：天然植物发酵，精准营养补充——蔬果与鹭鸟构成的主视觉"
           class="block w-full"
           loading="eager"
           fetchpriority="high"
         />
+        <!-- 收敛版首屏微动效：零图片资产改动，仅在主图内叠加眨眼 / 眼神 / 皇冠柔光 / 喙尖掠光。
+             装饰层，不进入可访问性树；坐标用 cqw 锚在 frame 内，随主图等比。 -->
+        <div class="bird-fx" aria-hidden="true">
+          <span class="eye-cover"></span>
+          <span class="eye-pupil"></span>
+          <span class="crown-glow"></span>
+          <span class="beak-sheen"></span>
+        </div>
       </div>
       <!-- 视觉叠字只保留现行 Slogan（用户 2026-12-14 指定）；英文眉标与两段品牌介绍已移除，
            机器可读版本仍在下方 sr-only 中供搜索引擎与 AI 抓取。

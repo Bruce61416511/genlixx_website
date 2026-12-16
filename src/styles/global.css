@@ -212,16 +212,72 @@
     padding: 8px 20px;
     font-size: 13px;
   }
+  /* 顶栏胶囊：复用报告卡片的耳语阴影体系，hover 浮起、按下压回，形成立体反馈 */
   .btn-nav:hover {
     background: var(--color-brand-deep);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lift);
   }
-  /* 移动面板本身是亮蓝底，按钮改用深一档蓝以保住胶囊边界，文字仍为白 */
+  .btn-nav:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-card);
+  }
+  /* 移动面板本身是亮蓝底，按钮改用深一档蓝以保住胶囊边界，文字仍为白。
+     面板已带 shadow-lift，按钮再叠阴影会显脏，故只保留颜色与轻微按压。 */
   #mobile-nav .btn-nav {
     background: var(--color-brand-deep);
     color: #fff;
   }
   #mobile-nav .btn-nav:hover {
     background: var(--color-deep);
+    transform: none;
+    box-shadow: none;
+  }
+  #mobile-nav .btn-nav:active {
+    transform: scale(.97);
+    box-shadow: none;
+  }
+
+  /* 顶栏「联系我们」点击后展开的联系方式方框：
+     直角（--radius-card = 0，全站方框规范）+ --shadow-lift，与报告卡片同一套耳语叠层阴影。
+     定位锚在按钮自己的 relative 容器内，右对齐；显隐由 Tailwind hidden 类控制，此处不写 display。 */
+  .contact-popover {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 12px);
+    z-index: 10;
+    width: 360px;
+    padding: 24px;
+    background: var(--color-surface);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-lift);
+    text-align: left;
+  }
+  .contact-popover:not(.hidden) { animation: contact-pop-in .18s ease-out; }
+  @keyframes contact-pop-in {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .contact-popover-title {
+    margin: 0 0 16px;
+    font-size: 14px; font-weight: 700; letter-spacing: .04em;
+    color: var(--color-ink);
+  }
+  .contact-popover-list { margin: 0; }
+  .contact-popover-list > div + div { margin-top: 14px; }
+  .contact-popover-list dt { margin-bottom: 3px; font-size: 12px; color: var(--color-ink-soft); }
+  .contact-popover-list dd { margin: 0; font-size: 13px; line-height: 1.7; color: var(--color-ink); }
+  .contact-popover-list dd a { color: var(--color-brand); text-decoration: none; }
+  .contact-popover-list dd a:hover { text-decoration: underline; }
+  .contact-popover-more {
+    display: block; margin-top: 18px; padding-top: 14px;
+    border-top: 1px solid var(--color-line);
+    color: var(--color-brand); font-size: 13px; font-weight: 600;
+    text-decoration: none;
+  }
+  .contact-popover-more:hover { color: var(--color-brand-deep); }
+  @media (prefers-reduced-motion: reduce) {
+    .contact-popover:not(.hidden) { animation: none; }
   }
 
   /* 顶栏宽度（星巴克式收边）：左右留白 V3（2026-12-14 用户拍板）
@@ -250,8 +306,15 @@
   .site-nav-link.is-active {
     color: var(--color-brand-deep);
   }
+  /* 文字链接只做极轻上浮，不加阴影（纯文字叠投影会显脏） */
+  .site-nav-link:hover {
+    transform: translateY(-1px);
+  }
   .site-nav-link.is-active {
     font-weight: 700;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn-nav:hover, .btn-nav:active, .site-nav-link:hover { transform: none; }
   }
 
   /* 卡片：12px + 耳语阴影，无描边，hover 抬升 */
@@ -502,6 +565,63 @@
   height: 100%;
 }
 
+/* 首屏微动效（2026-12-16 收敛版）：黑白矢量插画 IP 是烤进图里的单层剪影，
+   不适合做转头 / 梳理 / 走动这类姿态动画（刚体旋转会有剪纸感）。
+   这里只做零资产改动的叠加式细节 + 整图极缓呼吸，让画面「有气」而不折腾主视觉。
+   叠加层锚在 frame 内用 cqw（1cqw = 25.6 原图 px），宽屏两侧裁切时与图等比不漂移。 */
+.hero-brand-frame > img {
+  transform-origin: 50% 50%;
+  animation: hero-breathe 9s ease-in-out infinite;
+}
+@keyframes hero-breathe {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.012); }
+}
+.bird-fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.bird-fx > * { position: absolute; }
+/* 白色遮盖常驻盖住原黑眼点（头本身纯白，无缝），再叠一枚可动瞳孔 */
+.eye-cover {
+  left: 43.351cqw; top: 11.875cqw; width: .508cqw; height: .508cqw;
+  border-radius: 50%; background: #fff;
+}
+.eye-pupil {
+  left: 43.396cqw; top: 11.920cqw; width: .418cqw; height: .418cqw;
+  border-radius: 50%; background: #111; transform-origin: 50% 50%;
+  animation: bird-blink 4.3s ease-in-out infinite;
+}
+@keyframes bird-blink {
+  0%, 40%, 100% { transform: translateX(0) scaleY(1); }
+  42%           { transform: translateX(0) scaleY(.08); }
+  44%           { transform: translateX(0) scaleY(1); }
+  63%, 68%      { transform: translateX(.10cqw) scaleY(1); }
+  74%           { transform: translateX(0) scaleY(1); }
+}
+.crown-glow {
+  left: 42.65cqw; top: 9.95cqw; width: 1.9cqw; height: 1.9cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.9) 0%, rgba(255,255,255,.35) 35%, rgba(255,255,255,0) 70%);
+  mix-blend-mode: screen; opacity: 0;
+  animation: bird-crown 7.3s ease-in-out infinite;
+}
+@keyframes bird-crown { 0%, 55%, 100% { opacity: 0; } 68% { opacity: .6; } 78% { opacity: 0; } }
+.beak-sheen {
+  left: 43.9cqw; top: 11.7cqw; width: 1.1cqw; height: .4cqw;
+  transform: rotate(7deg);
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.85), rgba(255,255,255,0));
+  filter: blur(.12cqw); mix-blend-mode: screen; opacity: 0;
+  animation: bird-sheen 8.1s ease-in-out infinite;
+}
+@keyframes bird-sheen {
+  0%, 62%  { opacity: 0; transform: translateX(0) rotate(7deg); }
+  70%      { opacity: .32; }
+  82%      { opacity: 0; transform: translateX(3.4cqw) rotate(7deg); }
+  100%     { opacity: 0; transform: translateX(3.4cqw) rotate(7deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-brand-frame > img, .eye-pupil, .crown-glow, .beak-sheen { animation: none; }
+  .crown-glow, .beak-sheen { opacity: 0; }
+}
+
 /* 产品全家福（2026-12-14 用户指定换成豆包扩背景图并「铺到底」）：
    同样 2560×864 / 2.963:1，按可用高度整屏铺满、居中，左右只裁掉扩出的浅色水波背景，
    不裁主体；容器高与首屏一致 = 视口高 − 吸顶导航 73px。 */
@@ -561,7 +681,11 @@
   .hero-brand-frame > img {
     width: 100%;
     height: auto;
+    animation: none;
   }
+  /* 窄屏主图按宽度完整显示：鸟很小，且 frame 不设容器单位（cqw 会回退），
+     叠加层隐藏，窄屏保持静态；整图呼吸也关掉以免溢出。 */
+  .bird-fx { display: none; }
   .hero-brand-copy {
     position: static;
     padding: 22px 24px 28px;
@@ -680,6 +804,21 @@
   width: 100%;
   height: auto;
   border-radius: var(--radius-card);
+}
+/* 产品图 hover 轻反馈：与顶栏按钮 / 报告卡片同一套耳语阴影。
+   只上浮不放大、不改 cursor，避免把不可点的展示图误示为按钮。
+   双图卡片悬停任一张时两张一起浮，保持并排整齐。 */
+.category-shot {
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.category-shot:hover,
+.category-shot-stack:hover .category-shot {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lift);
+}
+@media (prefers-reduced-motion: reduce) {
+  .category-shot { transition: none; }
+  .category-shot:hover, .category-shot-stack:hover .category-shot { transform: none; }
 }
 /* 双图卡片：全断点左右并排（含手机端），避免上下叠放把色带撑高 */
 .category-shot-stack {
