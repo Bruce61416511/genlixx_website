@@ -102,7 +102,7 @@ const categoryLines = [
            机器可读版本仍在下方 sr-only 中供搜索引擎与 AI 抓取。
            放在 hero 容器层而非 frame 内，右对齐位置以视口为准，各分辨率都稳定。 -->
       <div class="hero-brand-copy" aria-hidden="true">
-        <h2 class="hero-brand-title">天然植物发酵，<br />精准营养补充</h2>
+        <h2 class="hero-brand-title">天然植物发酵<br />精准营养补充</h2>
       </div>
     </div>
     <h1 class="sr-only">{BRAND.nameFull}：专注天然植物与生物转化技术的精准营养补充食品品牌</h1>
@@ -158,14 +158,11 @@ const categoryLines = [
 
   <!-- 产品陈列：白底容器 + 整块色带（深墨 / 浅蓝交替），一产品一段 -->
   <section id="products" class="section bg-surface">
-    <div class="container-x">
+    <div class="container-x category-head">
       <div class="flex flex-wrap items-end justify-between gap-6">
         <div>
           <span class="eyebrow">OUR DRINKS</span>
           <h2 class="mt-5 text-h2 text-ink">产品<span class="text-brand">陈列区</span></h2>
-          <p class="prose-x mt-4 max-w-[720px]">
-            四条产品线、八款发酵饮品，各自的发酵基底、规格与配料口径都写在产品页；营养成分表与第三方检测实测值可在「<a href="/reports#nutrition-data" class="font-semibold text-brand hover:text-brand-deep">检测报告 · 营养数据说明</a>」对照查看，便于按公开数据自行选择。
-          </p>
         </div>
       </div>
     </div>
@@ -223,8 +220,8 @@ const categoryLines = [
   <!-- 合规声明 -->
   <section class="bg-canvas">
     <div class="container-x py-10 text-meta leading-[1.9] text-ink-soft">
-      适宜人群、每日饮用量与饮用方式以产品标签及官方说明为准；孕妇、哺乳期及儿童人群的饮食请谨慎，建议咨询专业医生或营养师。
-      专利号 ZL 2018 1 1018241.3 的权利人为杭州百芮生物科技有限公司，本站按实际权利人标注。
+      {BRAND.complianceAudience}
+      {BRAND.patentNote}
     </div>
   </section>
 </BaseLayout>

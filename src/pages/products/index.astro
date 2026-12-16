@@ -48,6 +48,58 @@ const schema = {
 ---
 
 <BaseLayout title={title} description={description} schema={schema}>
+  <!-- 发酵基底一览：把「天然植物」落成可核验清单，并与检测报告编号互链 -->
+  <section id="ingredients" class="section bg-canvas">
+    <div class="container-x">
+      <span class="eyebrow">FERMENTATION BASES · 发酵基底</span>
+      <h2 class="mt-6 text-h2 text-ink">四条产品线，<span class="text-brand">发酵基底一览</span></h2>
+      <p class="prose-x mt-5 max-w-[860px]">
+        金俐奇以天然植物为发酵基底，按产品形态分为四条产品线。下表列明各产品线的发酵基底与检测报告编号；具体配料一律以产品实物标签的配料表为准。
+      </p>
+      <div class="mt-10 max-w-[960px] overflow-x-auto">
+        <table class="data-table min-w-[680px]">
+          <caption class="sr-only">金俐奇四条产品线的发酵基底与检测报告编号</caption>
+          <thead>
+            <tr>
+              <th scope="col">产品线</th>
+              <th scope="col">发酵基底 / 原料</th>
+              <th scope="col">检测报告编号</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="whitespace-nowrap font-bold text-ink">果蔬发酵</td>
+              <td class="text-ink">胡萝卜、蓝莓、多种蔬菜汁；原果原浆发酵，保留膳食纤维</td>
+              <td class="text-ink-soft">
+                <a href="/reports#carrot" class="font-semibold text-brand hover:text-brand-deep">ASH25-0078073-02A1</a> ·
+                <a href="/reports#blueberry" class="font-semibold text-brand hover:text-brand-deep">QDF25-0080278-01A1</a> ·
+                <a href="/reports#harvard" class="font-semibold text-brand hover:text-brand-deep">A2260496927101003E</a>
+              </td>
+            </tr>
+            <tr>
+              <td class="whitespace-nowrap font-bold text-ink">药食同源</td>
+              <td class="text-ink">人参黄芪、灵芝酸枣仁</td>
+              <td class="text-ink-soft">资料整理中</td>
+            </tr>
+            <tr>
+              <td class="whitespace-nowrap font-bold text-ink">发酵豆奶</td>
+              <td class="text-ink">非转基因大豆；发酵豆奶（豆乳）饮料为活菌型</td>
+              <td class="text-ink-soft">资料整理中</td>
+            </tr>
+            <tr>
+              <td class="whitespace-nowrap font-bold text-ink">技术赋能</td>
+              <td class="text-ink">雪莲菌发酵物、蜜梨石斛</td>
+              <td class="text-ink-soft"><a href="/reports#kefir-berry" class="font-semibold text-brand hover:text-brand-deep">WT2026060565</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4 text-meta text-ink-soft">
+        报告编号对应送检批次，检测结果仅对该批次样品负责；完整报告与关键实测值见「<a href="/reports" class="font-semibold text-brand hover:text-brand-deep">检测报告</a>」页，配料表读法见「<a href="/learn/how-to-read-ingredient-list" class="font-semibold text-brand hover:text-brand-deep">配料表怎么读</a>」。
+      </p>
+    </div>
+  </section>
+
   <!-- 八款产品卡片：按产品线分组，每组单独一行 -->
   <section class="section bg-surface">
     <!-- 首屏删除后保留页面主题：隐藏 H1，文字与可见层的分组/产品名一致 -->
@@ -85,58 +137,6 @@ const schema = {
           ))}
         </div>
       ))}
-    </div>
-  </section>
-
-  <!-- 发酵基底一览：把「天然植物」落成可核验清单，并与检测报告编号互链 -->
-  <section id="ingredients" class="section bg-canvas">
-    <div class="container-x">
-      <span class="eyebrow">FERMENTATION BASES · 发酵基底</span>
-      <h2 class="mt-6 text-h2 text-ink">四条产品线，<span class="text-brand">发酵基底一览</span></h2>
-      <p class="prose-x mt-5 max-w-[860px]">
-        金俐奇以天然植物为发酵基底，按产品形态分为四条产品线。下表列明各产品线的发酵基底与可核验材料；具体配料一律以产品实物标签的配料表为准。
-      </p>
-      <div class="mt-10 max-w-[960px] overflow-x-auto">
-        <table class="data-table min-w-[680px]">
-          <caption class="sr-only">金俐奇四条产品线的发酵基底与可核验材料</caption>
-          <thead>
-            <tr>
-              <th scope="col">产品线</th>
-              <th scope="col">发酵基底 / 原料</th>
-              <th scope="col">可核验材料</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="whitespace-nowrap font-bold text-ink">果蔬发酵</td>
-              <td class="text-ink">胡萝卜、蓝莓、多种蔬菜汁；原果原浆发酵，保留膳食纤维</td>
-              <td class="text-ink-soft">
-                <a href="/reports#carrot" class="font-semibold text-brand hover:text-brand-deep">ASH25-0078073-02A1</a> ·
-                <a href="/reports#blueberry" class="font-semibold text-brand hover:text-brand-deep">QDF25-0080278-01A1</a> ·
-                <a href="/reports#harvard" class="font-semibold text-brand hover:text-brand-deep">A2260496927101003E</a>
-              </td>
-            </tr>
-            <tr>
-              <td class="whitespace-nowrap font-bold text-ink">药食同源</td>
-              <td class="text-ink">人参黄芪、灵芝酸枣仁；道地取材</td>
-              <td class="text-ink-soft"><a href="/products/ginseng-astragalus" class="font-semibold text-brand hover:text-brand-deep">人参黄芪元气酵萃</a> · <a href="/products/lingzhi-jujube" class="font-semibold text-brand hover:text-brand-deep">灵芝酸枣仁晚安酵萃</a> 产品页</td>
-            </tr>
-            <tr>
-              <td class="whitespace-nowrap font-bold text-ink">发酵豆奶</td>
-              <td class="text-ink">非转基因大豆；发酵豆奶（豆乳）饮料为活菌型</td>
-              <td class="text-ink-soft"><a href="/products/soy-milk" class="font-semibold text-brand hover:text-brand-deep">发酵豆奶（豆乳）饮料</a> 产品页</td>
-            </tr>
-            <tr>
-              <td class="whitespace-nowrap font-bold text-ink">技术赋能</td>
-              <td class="text-ink">雪莲菌发酵物、蜜梨石斛</td>
-              <td class="text-ink-soft"><a href="/reports#kefir-berry" class="font-semibold text-brand hover:text-brand-deep">WT2026060565</a> · <a href="/products/pear-dendrobium" class="font-semibold text-brand hover:text-brand-deep">蜜梨石斛饮</a> 产品页</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="mt-4 text-meta text-ink-soft">
-        报告编号对应送检批次，检测结果仅对该批次样品负责；完整报告与关键实测值见「<a href="/reports" class="font-semibold text-brand hover:text-brand-deep">检测报告</a>」页，配料表读法见「<a href="/learn/how-to-read-ingredient-list" class="font-semibold text-brand hover:text-brand-deep">配料表怎么读</a>」。
-      </p>
     </div>
   </section>
 

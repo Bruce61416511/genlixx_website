@@ -382,12 +382,8 @@ const schema = [
   <!-- 合规声明 -->
   <section class="bg-canvas">
     <div class="container-x py-10 text-meta leading-[1.9] text-ink-soft">
-      <p class="mt-2">
-        适宜人群、每日饮用量与饮用方式以产品标签及官方说明为准；孕妇、哺乳期及儿童人群的饮食请谨慎，建议咨询专业医生或营养师。
-      </p>
-      <p class="mt-2">
-        专利号 ZL 2018 1 1018241.3 的权利人为杭州百芮生物科技有限公司，本站按实际权利人标注。
-      </p>
+      <p class="mt-2">{BRAND.complianceAudience}</p>
+      <p class="mt-2">{BRAND.patentNote}</p>
       {p.disclaimer && <p class="mt-2">{p.disclaimer}</p>}
     </div>
   </section>

@@ -76,14 +76,14 @@ const notices = [
 
 <BaseLayout title={title} description={description} schema={schema}>
   <!-- 首屏 -->
-  <section class="section bg-canvas">
+  <section class="section hero-compact bg-canvas">
     <div class="container-x">
       <span class="eyebrow">TEST REPORTS · 检测报告</span>
-      <h1 class="mt-6 max-w-[880px] text-display text-ink">
-        检测报告，<br class="hidden md:block" /><span class="text-brand">全文公开</span>
+      <h1 class="mt-6 text-h2 text-ink">
+        检测报告，<span class="text-brand">全文公开</span>
       </h1>
-      <p class="mt-6 max-w-[640px] text-lead text-ink-soft">
-        我们把第三方检测报告完整公开在这里。每一份都可以按报告编号，到检测机构官网验证真伪。我们只陈述实测数值，不对检测结果作额外评价——数据是什么，就写什么。
+      <p class="prose-x mt-6">
+        每份报告只如实陈述检测的实测数值，不对结果作额外评价。
       </p>
       <div class="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-meta text-ink-soft">
         <span>共 {total} 份完整 PDF</span>
@@ -206,7 +206,7 @@ const notices = [
   <section class="bg-canvas">
     <div class="container-x py-10 text-meta leading-[1.9] text-ink-soft">
       <p class="mt-2">
-        各产品营养成分与关键实测值的完整上下文，见「产品中心」对应产品页；工艺专利（ZL 2018 1 1018241.3）的权利人为杭州百芮生物科技有限公司。
+        各产品营养成分与关键实测值的完整上下文，见「产品中心」对应产品页；{BRAND.patentNote}
       </p>
     </div>
   </section>

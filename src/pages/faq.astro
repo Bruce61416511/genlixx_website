@@ -25,13 +25,13 @@ const schema = {
 
 <BaseLayout title={title} description={description} schema={schema}>
   <!-- 首屏 -->
-  <section class="section bg-canvas">
+  <section class="section hero-compact bg-canvas">
     <div class="container-x">
       <span class="eyebrow">FAQ · 常见问题</span>
-      <h1 class="mt-6 max-w-[820px] text-display text-ink">
-        关于金俐奇，<br />你可能<span class="text-brand">想知道</span>
+      <h1 class="mt-6 text-h2 text-ink">
+        关于金俐奇，你可能<span class="text-brand">想知道</span>
       </h1>
-      <p class="mt-6 max-w-[640px] text-lead text-ink-soft">
+      <p class="prose-x mt-6">
         共 {FAQ_COUNT} 个问题，按主题分组：既有产品与购买相关的问题，也有肠道菌群与发酵技术的大众科普。答案尽量写成能被直接引用的短句——不含功效承诺，也不替你做判断。
       </p>
 
@@ -87,11 +87,9 @@ const schema = {
   <!-- 合规声明 -->
   <section class="bg-canvas">
     <div class="container-x py-10 text-meta leading-[1.9] text-ink-soft">
+      <p class="mt-2">{BRAND.complianceAudience}</p>
       <p class="mt-2">
-        适宜人群、每日饮用量与饮用方式以产品标签及官方说明为准；孕妇、哺乳期及儿童人群的饮食请谨慎，建议咨询专业医生或营养师。
-      </p>
-      <p class="mt-2">
-        本页「肠道菌群与身心健康」「生物转化与发酵技术」「营养数据与检测」等分组为大众科普内容，用于解释通用概念与工艺，不构成医疗建议，也不代表对本站任何产品的功效宣称；如有健康疑问请咨询专业医生。
+        本页「肠道菌群与身心健康」「生物转化与发酵技术」「营养数据与检测」等分组为大众科普内容，用于解释通用概念与工艺，不构成医疗建议，也不代表对本站任何产品的功效宣称；如有健康疑问请咨询专业医生或营养师。
       </p>
     </div>
   </section>
