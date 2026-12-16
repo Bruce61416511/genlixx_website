@@ -2,10 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { BRAND, titleSuffix } from '../consts';
 
-// 首页结构化数据：WebSite（Organization 已在 BaseLayout 注入）
+// 首页结构化数据：WebSite 正本（Organization 已在 BaseLayout 注入）
+// 全站唯一的站点节点 ID；其他页的 isPartOf 用 { '@id': ... } 引用，避免内联重复定义
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
+  '@id': `${BRAND.siteUrl}/#website`,
   name: BRAND.nameFull,
   url: `${BRAND.siteUrl}/`,
   description: BRAND.description,
@@ -17,7 +19,7 @@ const schema = {
 const facts = [
   { num: '1000+', unit: '种', lbl: '益生菌研发积淀' },
   { num: '20+', unit: '年', lbl: '益生菌研发沉淀' },
-  { num: '40+', unit: '项', lbl: '专利技术' },
+  { num: '40+', unit: '项', lbl: '专利技术', sub: '专利技术归属合作方' },
   { num: '4', unit: '条', lbl: '产品线' },
 ];
 

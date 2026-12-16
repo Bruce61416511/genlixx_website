@@ -39,6 +39,8 @@ const schema = {
       headline: a.data.title,
       description: a.data.description,
       datePublished: fmt(a.data.pubDate),
+      dateModified: fmt(a.data.updatedDate ?? a.data.pubDate),
+      author: { '@id': `${BRAND.siteUrl}/#author-nutritionist` },
       url: `${BRAND.siteUrl}/learn/${a.id}/`,
     })),
   },

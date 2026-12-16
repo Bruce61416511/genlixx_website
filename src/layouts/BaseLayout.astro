@@ -40,6 +40,13 @@ const orgSchema = {
   description: BRAND.description,
   // GEO：url 与 canonical / sitemap 统一带尾斜杠，避免同一实体出现两个官方 URL
   url: `${BRAND.siteUrl}/`,
+  // GEO：方形图标供 AI/知识图谱识别品牌标识；不用横条字标（2000×203 太扁会被裁）
+  logo: {
+    '@type': 'ImageObject',
+    url: `${BRAND.siteUrl}/apple-touch-icon.png`,
+    width: 180,
+    height: 180,
+  },
   slogan: BRAND.slogan,
   telephone: '0571-86685278',
   email: 'bd@genlixx.com',
@@ -259,6 +266,12 @@ const nav = [
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') setContactOpen(false);
       });
+
+      // 滚动后给 sticky 顶栏加一层极淡阴影，回到顶部移除
+      const header = document.querySelector('.site-header');
+      const syncHeader = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
+      window.addEventListener('scroll', syncHeader, { passive: true });
+      syncHeader();
     </script>
   </body>
 </html>

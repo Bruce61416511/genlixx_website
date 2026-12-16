@@ -33,7 +33,7 @@ const schema = {
   url: `${BRAND.siteUrl}/products/`,
   description,
   inLanguage: 'zh-CN',
-  isPartOf: { '@type': 'WebSite', name: BRAND.nameFull, url: `${BRAND.siteUrl}/` },
+  isPartOf: { '@id': `${BRAND.siteUrl}/#website` },
   mainEntity: {
     '@type': 'ItemList',
     numberOfItems: cards.length,

@@ -18,6 +18,15 @@
   - 处理：`learn/[slug].astro` 的 author 改为独立 `Person` 节点（`@id: /#author-nutritionist`，`name: 金俐奇营养师`，`worksFor → #organization`）；publisher 仍引用组织正本；顺带给 `authorCredential` 接线（有值输出 `jobTitle`，当前未填）。
   - 验证：构建产物中 author 节点正确输出。
 
+### 2026-12-16 GEO 增强项（用户拍板 1/2/3/4/6 全做，5 等链接）
+
+- [x] **Organization 补 `logo`**：`BaseLayout.astro` 的 `orgSchema` 加 ImageObject（`apple-touch-icon.png`，180×180）；不用横条字标。
+- [x] **WebSite 实体合流**：`index.astro` 的 WebSite 正本加 `'@id': /#website`；`products/index.astro` 的 `isPartOf` 改为 `{ '@id': ... }` 引用，不再内联 WebSite。
+- [x] **`contact.astro` 补 `description`**：直接复用页面 meta 的 `description` 变量。
+- [x] **`learn/index.astro` 的 BlogPosting 摘要补全**：补 `author`（引用 `#author-nutritionist`）与 `dateModified`（`updatedDate ?? pubDate`，与详情页同写法）。
+- [x] **首页「40+ 项专利技术」补归属注**：给 `facts` 该条加 `sub: '专利技术归属合作方'`，复用数据条已有的 `{f.sub && ...}` 渲染，零结构改动；与 about 页「专利归合作方，不列为品牌方自有资产」口径一致。
+- 验证：`npm run build` 通过 24 页，逐页核对 `dist/` 中 JSON-LD 与 canonical。
+
 ---
 
 ## 挂起
@@ -32,7 +41,7 @@
 
 ## 待办 · Organization 实体消歧（品牌实体在 AI/知识图谱中的识别）
 
-- [ ] **加 `logo` 字段**
+- [x] **加 `logo` 字段**（已完成，见上方 2026-12-16 增强项）
   - 位置：`src/layouts/BaseLayout.astro` 的 `orgSchema`（约 33–61 行）。
   - 用现成方形素材：`public/apple-touch-icon.png`（180×180，正方形，适合做 schema logo）。
   - **不要**用 `logo-lockup-blue.webp`（2000×203 字标横条，太扁，知识面板会被裁掉）。
@@ -52,20 +61,21 @@
   - 当前项目里没有任何官方社媒/百科主页 URL（contact 页只有扫码二维码、电话、邮箱），故无法自行填写。
   - 潜在候选（**仅填确实存在的官方页面，绝不编造**）：官方公众号文章永久链接、抖音/小红书/微博官方账号主页、企查查/天眼查公司主页、百度百科词条等。
   - 红线：宁可留空数组，也不填不存在的 URL——错误消歧比缺失更糟。
+  - 2026-12-16 用户决定：等真实官方链接到位再填，本轮先做其余 5 项。
   - 用户给链接后直接填入数组即可。
 
 ---
 
 ## 待办 · 实体关联与字段完整性（非必需，增强项）
 
-- [ ] **WebSite 实体合流**
+- [x] **WebSite 实体合流**（已完成，见上方 2026-12-16 增强项）
   - 现状：首页 `index.astro` 的 WebSite 无 `@id`；`products/index.astro` 的 `isPartOf` 内联了一个 WebSite，两者不是同一节点。
   - 做法：给全站 WebSite 一个稳定 `@id`（如 `${BRAND.siteUrl}/#website`），首页 WebSite 定义它，各页 `isPartOf` 用 `{'@id': ...}` 引用。
 
-- [ ] **`contact.astro` 的 schema 补 `description`**
+- [x] **`contact.astro` 的 schema 补 `description`**（已完成，见上方 2026-12-16 增强项）
   - 现状：AboutPage / FAQPage 等都有 description，仅 ContactPage 缺。补上保持一致性。
 
-- [ ] **`learn/index.astro` 的 BlogPosting 摘要补全字段**
+- [x] **`learn/index.astro` 的 BlogPosting 摘要补全字段**（已完成，见上方 2026-12-16 增强项）
   - 现状：列表页 blogPost 只有 `headline / description / datePublished / url`，缺 `author` / `dateModified`，与详情页的 BlogPosting 字段不一致。
   - 做法：补 `author`（同 P3 的 Person 节点，或引用其 `@id`）与 `dateModified`，增强 EEAT 信号。
 

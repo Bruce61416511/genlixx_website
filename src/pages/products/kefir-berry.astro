@@ -283,31 +283,6 @@ const schema = [
     </div>
   </section>
 
-  <!-- 生产实景 -->
-  <section class="section bg-brand-500">
-    <div class="container-x">
-      <div class="max-w-[640px]">
-        <span class="eyebrow">PRODUCTION</span>
-        <h2 class="mt-5 text-h2 text-ink">生产实景</h2>
-        <p class="mt-4 text-lead text-ink-soft">
-          生产环节由具备 SC 资质的合作工厂承担。以下为车间实拍。
-        </p>
-      </div>
-      <div class="mt-10 grid gap-5 md:grid-cols-3">
-        {[
-          { src: '/images/about/factory-hall.webp', alt: '食品生产车间俯瞰，发酵设备与输送管线', cap: '发酵车间全景' },
-          { src: '/images/about/factory-line-new.webp', alt: '净化车间内的生产线与灌装设备', cap: '生产线与灌装' },
-          { src: '/images/about/factory-tanks-hall.webp', alt: '不锈钢发酵罐群与搅拌设备', cap: '发酵罐群' },
-        ].map((im) => (
-          <figure class="card min-w-0 overflow-hidden">
-            <img src={im.src} alt={im.alt} width="770" height="430" loading="lazy" class="h-auto w-full" />
-            <figcaption class="px-4 py-3 text-meta text-ink-soft">{im.cap}</figcaption>
-          </figure>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <!-- 合规声明 -->
   <section class="bg-canvas">
     <div class="container-x py-10 text-meta leading-[1.9] text-ink-soft">
